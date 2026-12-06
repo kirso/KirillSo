@@ -186,174 +186,215 @@ const supporting = [
 ---
 
 <BaseLayout meta={meta}>
-  <Schema type="profile" faqs={faqs} />
-  <Schema type="breadcrumb" breadcrumbs={[
-    { name: "Home", url: "/" },
-    { name: "About", url: "/about/" }
-  ]} />
-  <article>
-    <!-- Hero -->
-    <header class="mb-16">
-      <h1 class="page-title mb-6">About</h1>
-      <div class="max-w-2xl space-y-4 text-text-secondary leading-relaxed">
-        <p>
-          I've spent the last decade building products at startups and scale-ups across three continents. Most of that time was spent figuring out what users actually need versus what they say they want.
-        </p>
-        <p>
-          Born in the USSR, raised in the Czech Republic, I've since called Germany, the UK, the US, Australia, and Singapore home. Each place taught me something different about how people live and work.
-        </p>
-      </div>
+	<Schema type="profile" faqs={faqs} />
+	<Schema
+		type="breadcrumb"
+		breadcrumbs={[
+			{ name: "Home", url: "/" },
+			{ name: "About", url: "/about/" },
+		]}
+	/>
+	<article>
+		<!-- Hero -->
+		<header class="mb-16">
+			<h1 class="page-title mb-6">About</h1>
+			<div class="max-w-2xl space-y-4 text-text-secondary leading-relaxed">
+				<p>
+					I've spent the last decade building products at startups and scale-ups across three
+					continents. Most of that time was spent figuring out what users actually need versus what
+					they say they want.
+				</p>
+				<p>
+					Born in the USSR, raised in the Czech Republic, I've since called Germany, the UK, the US,
+					Australia, and Singapore home. Each place taught me something different about how people
+					live and work.
+				</p>
+			</div>
 
-      <blockquote class="mt-8">
-        Why do some products feel inevitable while others feel forced? Why do some teams build magic while others build meetings? These questions keep me curious.
-      </blockquote>
-    </header>
+			<blockquote class="mt-8">
+				Why do some products feel inevitable while others feel forced? Why do some teams build magic
+				while others build meetings? These questions keep me curious.
+			</blockquote>
+		</header>
 
-    <!-- Currently (merged from /now) -->
-    <section class="mb-16">
-      <div class="section-rule"><span>Currently</span></div>
-      <div class="max-w-2xl space-y-4 text-text-secondary leading-relaxed">
-        <p>
-          Building <a href="https://epigraf.com" class="link" target="_blank" rel="noopener">Epigraf</a>, a human-centric product studio, after leaving my role as Principal PM at Delivery Hero. Living between places with my wife <a href="https://www.sarahkhanamajid.com/" class="link" target="_blank" rel="noopener">Sarah</a>.
-        </p>
-        <p>
-          Writing more consistently, building with AI tools daily, and staying active through weightlifting, tennis, and walking.
-        </p>
-      </div>
-    </section>
+		<!-- Currently (merged from /now) -->
+		<section class="mb-16">
+			<div class="section-rule">
+				<span>Currently</span>
+			</div>
+			<div class="max-w-2xl space-y-4 text-text-secondary leading-relaxed">
+				<p>
+					Building{" "}
+					<a href="https://epigraf.com" class="link" target="_blank" rel="noopener">
+						Epigraf
+					</a>
+					, a human-centric product studio, after leaving my role as Principal PM at Delivery Hero.
+					Living between places with my wife{" "}
+					<a href="https://www.sarahkhanamajid.com/" class="link" target="_blank" rel="noopener">
+						Sarah
+					</a>
+					.
+				</p>
+				<p>
+					Writing more consistently, building with AI tools daily, and staying active through
+					weightlifting, tennis, and walking.
+				</p>
+			</div>
+		</section>
 
-    <!-- Timeline -->
-    <section class="mb-16">
-      <div class="section-rule"><span>Timeline</span></div>
-      <div class="timeline">
-        {timeline.map((entry) => (
-          <div class="timeline-entry">
-            <span class="timeline-year">{entry.year}</span>
-            <div class="timeline-node"></div>
-            <p class="timeline-text">
-              {entry.link ? (
-                <>
-                  {/* One line: whitespace between these would render as a space before the punctuation */}
-                  {entry.text.split(entry.link.label)[0]}<a href={entry.link.url} class="link" target="_blank" rel="noopener">{entry.link.label}</a>{entry.text.split(entry.link.label)[1]}
-                </>
-              ) : (
-                entry.text
-              )}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
+		<!-- Timeline -->
+		<section class="mb-16">
+			<div class="section-rule">
+				<span>Timeline</span>
+			</div>
+			<div class="timeline">
+				{timeline.map((entry) => (
+					<div class="timeline-entry">
+						<span class="timeline-year">{entry.year}</span>
+						<div class="timeline-node"></div>
+						<p class="timeline-text">
+							{entry.link ? (
+								<>
+									{/* One line: whitespace between these would render as a space before the punctuation */}
+									{entry.text.split(entry.link.label)[0]}
+									<a href={entry.link.url} class="link" target="_blank" rel="noopener">
+										{entry.link.label}
+									</a>
+									{entry.text.split(entry.link.label)[1]}
+								</>
+							) : (
+								entry.text
+							)}
+						</p>
+					</div>
+				))}
+			</div>
+		</section>
 
-    <!-- Interests — 2 column grid -->
-    <section class="mb-16">
-      <div class="section-rule"><span>Interests</span></div>
-      <div class="grid gap-8 sm:grid-cols-2">
-        {interests.map((interest, i) => (
-          <div>
-            <div class="flex items-baseline gap-2 mb-2">
-              <span class="idx">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="font-medium">{interest.title}</h3>
-            </div>
-            <p class="text-text-secondary leading-relaxed">
-              {interest.link ? (
-                <>
-                  {/* One line: whitespace between these would render as a space before the punctuation */}
-                  {interest.description.split(interest.link.label)[0]}<a href={interest.link.url} class="link" target="_blank" rel="noopener">{interest.link.label}</a>{interest.description.split(interest.link.label)[1]}
-                </>
-              ) : (
-                interest.description
-              )}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
+		<!-- Interests — 2 column grid -->
+		<section class="mb-16">
+			<div class="section-rule">
+				<span>Interests</span>
+			</div>
+			<div class="grid gap-8 sm:grid-cols-2">
+				{interests.map((interest, i) => (
+					<div>
+						<div class="flex items-baseline gap-2 mb-2">
+							<span class="idx">{String(i + 1).padStart(2, "0")}</span>
+							<h3 class="font-medium">{interest.title}</h3>
+						</div>
+						<p class="text-text-secondary leading-relaxed">
+							{interest.link ? (
+								<>
+									{/* One line: whitespace between these would render as a space before the punctuation */}
+									{interest.description.split(interest.link.label)[0]}
+									<a href={interest.link.url} class="link" target="_blank" rel="noopener">
+										{interest.link.label}
+									</a>
+									{interest.description.split(interest.link.label)[1]}
+								</>
+							) : (
+								interest.description
+							)}
+						</p>
+					</div>
+				))}
+			</div>
+		</section>
 
-    <!-- ============================================================
+		<!-- ============================================================
          DENSE CATALOG SECTION — Editorial multi-column layout
          ============================================================ -->
-    <div class="pt-8">
+		<div class="pt-8">
+			<!-- Row 1: Principles + Investments (2 columns) -->
+			<div class="grid gap-12 sm:grid-cols-2 mb-12">
+				<!-- Principles -->
+				<section>
+					<div class="section-rule">
+						<span>Principles</span>
+					</div>
+					<ul class="chevron-list text-text-secondary leading-relaxed">
+						{principles.map((principle) => (
+							<li>{principle}</li>
+						))}
+					</ul>
+				</section>
 
-      <!-- Row 1: Principles + Investments (2 columns) -->
-      <div class="grid gap-12 sm:grid-cols-2 mb-12">
-        <!-- Principles -->
-        <section>
-          <div class="section-rule"><span>Principles</span></div>
-          <ul class="chevron-list text-text-secondary leading-relaxed">
-            {principles.map((principle) => (
-              <li>{principle}</li>
-            ))}
-          </ul>
-        </section>
+				<!-- Investments -->
+				<section>
+					<div class="section-rule">
+						<span>Investments</span>
+					</div>
+					<fieldset class="geo-table">
+						<legend>Private</legend>
+						{investments.private.map((inv) => (
+							<a href={inv.url} class="geo-table-row" target="_blank" rel="noopener">
+								{inv.name}
+								<span>↗</span>
+							</a>
+						))}
+					</fieldset>
+					<fieldset class="geo-table">
+						<legend>Public</legend>
+						{investments.public.map((inv) => (
+							<a href={inv.url} class="geo-table-row" target="_blank" rel="noopener">
+								{inv.name}
+								<span>↗</span>
+							</a>
+						))}
+					</fieldset>
+				</section>
+			</div>
 
-        <!-- Investments -->
-        <section>
-          <div class="section-rule"><span>Investments</span></div>
-          <fieldset class="geo-table">
-            <legend>Private</legend>
-            {investments.private.map((inv) => (
-              <a href={inv.url} class="geo-table-row" target="_blank" rel="noopener">
-                {inv.name}
-                <span>↗</span>
-              </a>
-            ))}
-          </fieldset>
-          <fieldset class="geo-table">
-            <legend>Public</legend>
-            {investments.public.map((inv) => (
-              <a href={inv.url} class="geo-table-row" target="_blank" rel="noopener">
-                {inv.name}
-                <span>↗</span>
-              </a>
-            ))}
-          </fieldset>
-        </section>
-      </div>
+			<!-- Row 2: Influences — 3 columns on desktop -->
+			<section class="pt-4">
+				<div class="section-rule">
+					<span>Influences</span>
+				</div>
+				<div class="grid gap-8 sm:grid-cols-3">
+					<!-- Ideas -->
+					<div>
+						<p class="text-text-tertiary mb-3">Ideas</p>
+						<ul class="space-y-2 text-text-secondary leading-relaxed">
+							{influences.ideas.map((item) => (
+								<li>
+									<a href={item.url} class="link" target="_blank" rel="noopener">
+										{item.title}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
 
-      <!-- Row 2: Influences — 3 columns on desktop -->
-      <section class="pt-4">
-        <div class="section-rule"><span>Influences</span></div>
-        <div class="grid gap-8 sm:grid-cols-3">
-          <!-- Ideas -->
-          <div>
-            <p class="text-text-tertiary mb-3">Ideas</p>
-            <ul class="space-y-2 text-text-secondary leading-relaxed">
-              {influences.ideas.map((item) => (
-                <li>
-                  <a href={item.url} class="link" target="_blank" rel="noopener">{item.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
+					<!-- People -->
+					<div>
+						<p class="text-text-tertiary mb-3">People</p>
+						<ul class="space-y-2 text-text-secondary leading-relaxed">
+							{influences.people.map((person) => (
+								<li>
+									<a href={person.url} class="link" target="_blank" rel="noopener">
+										{person.name}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
 
-          <!-- People -->
-          <div>
-            <p class="text-text-tertiary mb-3">People</p>
-            <ul class="space-y-2 text-text-secondary leading-relaxed">
-              {influences.people.map((person) => (
-                <li>
-                  <a href={person.url} class="link" target="_blank" rel="noopener">{person.name}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <!-- Supporting -->
-          <div>
-            <p class="text-text-tertiary mb-3">Supporting</p>
-            <ul class="space-y-2 text-text-secondary leading-relaxed">
-              {supporting.map((org) => (
-                <li>
-                  <a href={org.url} class="link" target="_blank" rel="noopener">{org.name}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-    </div>
-
-  </article>
+					<!-- Supporting -->
+					<div>
+						<p class="text-text-tertiary mb-3">Supporting</p>
+						<ul class="space-y-2 text-text-secondary leading-relaxed">
+							{supporting.map((org) => (
+								<li>
+									<a href={org.url} class="link" target="_blank" rel="noopener">
+										{org.name}
+									</a>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</section>
+		</div>
+	</article>
 </BaseLayout>

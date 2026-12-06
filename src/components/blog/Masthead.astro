@@ -20,111 +20,113 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 };
 ---
 
-{
-  data.coverImage && (() => {
-    const isUnsplash = data.coverImage.src.src?.includes('unsplash') ||
-                       String(data.coverImage.src).includes('unsplash');
-    const authorHandle = data.coverImage.credit?.toLowerCase().replace(/\s+/g, '');
+{data.coverImage &&
+	(() => {
+		const isUnsplash =
+			data.coverImage.src.src?.includes("unsplash") ||
+			String(data.coverImage.src).includes("unsplash");
+		const authorHandle = data.coverImage.credit?.toLowerCase().replace(/\s+/g, "");
 
-    return (
-      <figure class="mb-8">
-        <div class="aspect-video overflow-hidden">
-          <Image
-            alt={data.coverImage.alt}
-            class="h-full w-full object-cover"
-            fetchpriority="high"
-            loading="eager"
-            src={data.coverImage.src}
-            widths={[640, 960, 1280]}
-            sizes="(min-width: 42rem) 38rem, 100vw"
-          />
-        </div>
-        {data.coverImage.credit && (
-          <figcaption class="mt-2 text-end text-text-tertiary" style="font-size: var(--text-micro);">
-            {isUnsplash ? (
-              <>
-                Photo: <a
-                  href={`https://unsplash.com/@${authorHandle}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-muted"
-                >{data.coverImage.credit}</a>{" "}
-                <span class="text-text-tertiary">/</span>{" "}
-                <a
-                  href="https://unsplash.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="link-muted"
-                >Unsplash</a>
-              </>
-            ) : (
-              <>Photo: {data.coverImage.credit}</>
-            )}
-          </figcaption>
-        )}
-      </figure>
-    );
-  })()
-}
+		return (
+			<figure class="mb-8">
+				<div class="aspect-video overflow-hidden">
+					<Image
+						alt={data.coverImage.alt}
+						class="h-full w-full object-cover"
+						fetchpriority="high"
+						loading="eager"
+						src={data.coverImage.src}
+						widths={[640, 960, 1280]}
+						sizes="(min-width: 42rem) 38rem, 100vw"
+					/>
+				</div>
+				{data.coverImage.credit && (
+					<figcaption
+						class="mt-2 text-end text-text-tertiary"
+						style="font-size: var(--text-micro);"
+					>
+						{isUnsplash ? (
+							<>
+								Photo:{" "}
+								<a
+									href={`https://unsplash.com/@${authorHandle}`}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="link-muted"
+								>
+									{data.coverImage.credit}
+								</a>{" "}
+								<span class="text-text-tertiary">/</span>{" "}
+								<a
+									href="https://unsplash.com"
+									target="_blank"
+									rel="noopener noreferrer"
+									class="link-muted"
+								>
+									Unsplash
+								</a>
+							</>
+						) : (
+							<>Photo: {data.coverImage.credit}</>
+						)}
+					</figcaption>
+				)}
+			</figure>
+		);
+	})()}
 
-{data.draft && <span class="mb-2 inline-block uppercase tracking-wide text-amber-600 dark:text-amber-400" style="font-size: var(--text-micro);">[Draft]</span>}
+{data.draft && (
+	<span
+		class="mb-2 inline-block uppercase tracking-wide text-amber-600 dark:text-amber-400"
+		style="font-size: var(--text-micro);"
+	>
+		[Draft]
+	</span>
+)}
 
-<h1 class="page-title">
-  {data.title}
-</h1>
+<h1 class="page-title">{data.title}</h1>
 
-{
-  data.description && (
-    <p class="mt-4 text-text-secondary leading-relaxed">
-      {data.description}
-    </p>
-  )
-}
+{data.description && <p class="mt-4 text-text-secondary leading-relaxed">{data.description}</p>}
 
 <div class="mt-8 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
-  <!-- Author -->
-  <a href="/about/" class="group flex items-center gap-3">
-    <Image
-      src={headshot}
-      alt={siteConfig.author}
-      class="h-10 w-10 rounded-full object-cover grayscale transition-[filter] group-hover:grayscale-0"
-      loading="eager"
-      width={47}
-    />
-    <p class="font-medium leading-tight">{siteConfig.author}</p>
-  </a>
+	<!-- Author -->
+	<a href="/about/" class="group flex items-center gap-3">
+		<Image
+			src={headshot}
+			alt={siteConfig.author}
+			class="h-10 w-10 rounded-full object-cover grayscale transition-[filter] group-hover:grayscale-0"
+			loading="eager"
+			width={47}
+		/>
+		<p class="font-medium leading-tight">{siteConfig.author}</p>
+	</a>
 
-  <!-- Meta -->
-  <div class="flex flex-col items-start gap-2 sm:items-end">
-    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-text-tertiary" style="font-size: var(--text-micro);">
-      <FormattedDate date={data.publishDate} dateTimeOptions={dateTimeOptions} />
-      <span aria-hidden="true">·</span>
-      <span>{readingTime}</span>
-      {
-        data.updatedDate && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>
-              Updated <FormattedDate date={data.updatedDate} dateTimeOptions={dateTimeOptions} />
-            </span>
-          </>
-        )
-      }
-    </div>
-    {
-      !!data.tags?.length && (
-        <div class="flex flex-wrap gap-2">
-          {data.tags.map((tag) => (
-            <a
-              class="tag"
-              data-pagefind-filter="tag"
-              href={`/tags/${tag}/`}
-            >
-              #{tag}
-            </a>
-          ))}
-        </div>
-      )
-    }
-  </div>
+	<!-- Meta -->
+	<div class="flex flex-col items-start gap-2 sm:items-end">
+		<div
+			class="flex flex-wrap items-center gap-x-3 gap-y-1 text-text-tertiary"
+			style="font-size: var(--text-micro);"
+		>
+			<FormattedDate date={data.publishDate} dateTimeOptions={dateTimeOptions} />
+			<span aria-hidden="true">·</span>
+			<span>{readingTime}</span>
+			{data.updatedDate && (
+				<>
+					<span aria-hidden="true">·</span>
+					<span>
+						Updated <FormattedDate date={data.updatedDate} dateTimeOptions={dateTimeOptions} />
+					</span>
+				</>
+			)}
+		</div>
+		{!!data.tags?.length && (
+			<div class="flex flex-wrap gap-2">
+				{data.tags.map((tag) => (
+					<a class="tag" data-pagefind-filter="tag" href={`/tags/${tag}/`}>
+						#{tag}
+					</a>
+				))}
+			</div>
+		)}
+	</div>
 </div>

@@ -21,14 +21,7 @@ interface CollectionItem {
 
 interface Props {
 	type:
-		| "website"
-		| "article"
-		| "person"
-		| "breadcrumb"
-		| "profile"
-		| "faq"
-		| "collection"
-		| "howto";
+		"website" | "article" | "person" | "breadcrumb" | "profile" | "faq" | "collection" | "howto";
 	// Article props
 	title?: string;
 	description?: string;
@@ -283,6 +276,4 @@ switch (type) {
 }
 ---
 
-{schema && (
-  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-)}
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

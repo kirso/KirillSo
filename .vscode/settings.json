@@ -1,15 +1,15 @@
 {
-  // Formatting matches `bun fmt`, which reads .prettierrc.json; Biome only lints
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
-  "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {
-    "source.organizeImports": "never",
-    "source.organizeImports.biome": "explicit",
-    "quickfix.biome": "explicit"
-  },
-  "[markdown]": {
-    "editor.wordWrap": "on"
-  },
-  "typescript.tsdk": "node_modules/typescript/lib",
-  "astro.content-intellisense": true
+	// Formatting matches `bun fmt`, which reads .prettierrc.json; Biome only lints
+	"editor.defaultFormatter": "esbenp.prettier-vscode",
+	"editor.formatOnSave": true,
+	"editor.codeActionsOnSave": {
+		"source.organizeImports": "never",
+		"source.organizeImports.biome": "explicit",
+		"quickfix.biome": "explicit"
+	},
+	"[markdown]": {
+		"editor.wordWrap": "on"
+	},
+	"typescript.tsdk": "node_modules/typescript/lib",
+	"astro.content-intellisense": true
 }

@@ -21,75 +21,88 @@ const bookCollectionItems = influentialBooks.flatMap((cat) =>
 ---
 
 <BaseLayout meta={meta}>
-  <Schema
-    type="collection"
-    title={meta.title}
-    description={meta.description}
-    collectionName="Book Recommendations"
-    collectionItems={bookCollectionItems}
-  />
-  <Schema type="breadcrumb" breadcrumbs={[
-    { name: "Home", url: "/" },
-    { name: "Reading", url: "/reading/" }
-  ]} />
-  <article>
-    <header class="mb-16">
-      <h1 class="page-title">Reading</h1>
-      <p class="mt-2 text-text-secondary">Books that shaped my thinking. I read slowly and re-read often.</p>
-    </header>
+	<Schema
+		type="collection"
+		title={meta.title}
+		description={meta.description}
+		collectionName="Book Recommendations"
+		collectionItems={bookCollectionItems}
+	/>
+	<Schema
+		type="breadcrumb"
+		breadcrumbs={[
+			{ name: "Home", url: "/" },
+			{ name: "Reading", url: "/reading/" },
+		]}
+	/>
+	<article>
+		<header class="mb-16">
+			<h1 class="page-title">Reading</h1>
+			<p class="mt-2 text-text-secondary">
+				Books that shaped my thinking. I read slowly and re-read often.
+			</p>
+		</header>
 
-    {/* Currently Reading — Server Island with skeleton fallback */}
-    <CurrentlyReading server:defer>
-      <Fragment slot="fallback">
-        <section class="mb-12">
-          <div class="section-rule"><span>Currently Reading</span></div>
-          <Skeleton rows={8} stackOnMobile />
-        </section>
-      </Fragment>
-    </CurrentlyReading>
+		{/* Currently Reading — Server Island with skeleton fallback */}
+		<CurrentlyReading server:defer>
+			<Fragment slot="fallback">
+				<section class="mb-12">
+					<div class="section-rule">
+						<span>Currently Reading</span>
+					</div>
+					<Skeleton rows={8} stackOnMobile />
+				</section>
+			</Fragment>
+		</CurrentlyReading>
 
-    {/* Books Read — Server Island with skeleton fallback */}
-    <BooksRead server:defer>
-      <Fragment slot="fallback">
-        <section class="mb-12">
-          <div class="section-rule"><span>Books Read</span></div>
-          <Skeleton rows={5} />
-        </section>
-      </Fragment>
-    </BooksRead>
+		{/* Books Read — Server Island with skeleton fallback */}
+		<BooksRead server:defer>
+			<Fragment slot="fallback">
+				<section class="mb-12">
+					<div class="section-rule">
+						<span>Books Read</span>
+					</div>
+					<Skeleton rows={5} />
+				</section>
+			</Fragment>
+		</BooksRead>
 
-    {/* Influential Books — static data, renders immediately */}
-    {influentialBooks.map((category, categoryIndex) => (
-      <section class="mb-12">
-        <div class="section-rule"><span>{category.title}</span></div>
-        <ul class="space-y-3">
-          {category.books.map((book, bookIndex) => (
-            <li>
-              <div class="post-row">
-                {categoryIndex === 0 ? (
-                  <span class="idx">{String(bookIndex + 1).padStart(2, "0")}</span>
-                ) : null}
-                <span class="post-title font-medium">{book.title}</span>
-                <span class="post-leader"></span>
-                <span class="post-date mono">{book.author}</span>
-              </div>
-              {book.note && (
-                <p class:list={["mt-0.5 text-text-tertiary", categoryIndex === 0 && "sm:pl-10"]} style="font-size: var(--text-micro);">
-                  {book.note}
-                </p>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
+		{/* Influential Books — static data, renders immediately */}
+		{influentialBooks.map((category, categoryIndex) => (
+			<section class="mb-12">
+				<div class="section-rule">
+					<span>{category.title}</span>
+				</div>
+				<ul class="space-y-3">
+					{category.books.map((book, bookIndex) => (
+						<li>
+							<div class="post-row">
+								{categoryIndex === 0 ? (
+									<span class="idx">{String(bookIndex + 1).padStart(2, "0")}</span>
+								) : null}
+								<span class="post-title font-medium">{book.title}</span>
+								<span class="post-leader"></span>
+								<span class="post-date mono">{book.author}</span>
+							</div>
+							{book.note && (
+								<p
+									class:list={["mt-0.5 text-text-tertiary", categoryIndex === 0 && "sm:pl-10"]}
+									style="font-size: var(--text-micro);"
+								>
+									{book.note}
+								</p>
+							)}
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
 
-    {/* Navigation links */}
-    <nav class="mt-12">
-      <a class="arrow-link" href={GOODREADS_PROFILE_URL} target="_blank" rel="noopener noreferrer">
-        View full library on Goodreads <span aria-hidden="true">→</span>
-      </a>
-    </nav>
-
-  </article>
+		{/* Navigation links */}
+		<nav class="mt-12">
+			<a class="arrow-link" href={GOODREADS_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+				View full library on Goodreads <span aria-hidden="true">→</span>
+			</a>
+		</nav>
+	</article>
 </BaseLayout>

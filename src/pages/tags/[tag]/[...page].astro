@@ -50,34 +50,41 @@ const paginationProps = {
 ---
 
 <PageLayout meta={meta}>
-  <header class="mb-12">
-    <nav class="mb-4 text-text-tertiary" style="font-size: var(--text-micro);">
-      <a class="link-muted" href="/tags/">Tags</a>{" "}
-      <span class="mx-2">/</span>{" "}
-      <span class="text-text-secondary">{tag}</span>
-    </nav>
-    <h1 class="page-title">{tag}</h1>
-    <p class="mt-2 text-text-secondary">{page.data.length} {page.data.length === 1 ? 'post' : 'posts'}</p>
-  </header>
+	<header class="mb-12">
+		<nav class="mb-4 text-text-tertiary" style="font-size: var(--text-micro);">
+			<a class="link-muted" href="/tags/">
+				Tags
+			</a>{" "}
+			<span class="mx-2">/</span> <span class="text-text-secondary">{tag}</span>
+		</nav>
+		<h1 class="page-title">{tag}</h1>
+		<p class="mt-2 text-text-secondary">
+			{page.data.length} {page.data.length === 1 ? "post" : "posts"}
+		</p>
+	</header>
 
-  <section aria-labelledby={`tags-${tag}`}>
-    <div class="section-rule mb-6"><span>Posts</span></div>
-    <ul class="space-y-1">
-      {
-        page.data.map((p) => (
-          <li class="post-row">
-            <a class="post-title link" data-astro-prefetch href={`/posts/${p.id}/`}>
-              {p.data.pinned && <span class="text-text-tertiary" title="Pinned">↑ </span>}
-              {p.data.title}
-            </a>
-            <span class="post-leader"></span>
-            <span class="post-date mono">
-              <FormattedDate date={p.data.publishDate} />
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-    <Pagination {...paginationProps} />
-  </section>
+	<section aria-labelledby={`tags-${tag}`}>
+		<div class="section-rule mb-6">
+			<span>Posts</span>
+		</div>
+		<ul class="space-y-1">
+			{page.data.map((p) => (
+				<li class="post-row">
+					<a class="post-title link" data-astro-prefetch href={`/posts/${p.id}/`}>
+						{p.data.pinned && (
+							<span class="text-text-tertiary" title="Pinned">
+								↑{" "}
+							</span>
+						)}
+						{p.data.title}
+					</a>
+					<span class="post-leader"></span>
+					<span class="post-date mono">
+						<FormattedDate date={p.data.publishDate} />
+					</span>
+				</li>
+			))}
+		</ul>
+		<Pagination {...paginationProps} />
+	</section>
 </PageLayout>

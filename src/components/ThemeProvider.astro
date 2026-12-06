@@ -1,68 +1,70 @@
 {/* Inlined to avoid FOUC. This is a parser blocking script. */}
 <script is:inline>
-  const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
-  const themeColors = { light: "#f2f2f2", dark: "#060606" };
+	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+	const themeColors = { light: "#f2f2f2", dark: "#060606" };
 
-  function getUserPref() {
-    const storedTheme =
-      typeof localStorage !== "undefined" && localStorage.getItem("theme");
-    return storedTheme || (lightModePref.matches ? "light" : "dark");
-  }
+	function getUserPref() {
+		const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+		return storedTheme || (lightModePref.matches ? "light" : "dark");
+	}
 
-  // Only an explicit choice (theme-change) is persisted; otherwise the page follows the system
-  function setTheme(newTheme, persist = false) {
-    if (newTheme !== "light" && newTheme !== "dark") {
-      return console.warn(
-        `Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
-      );
-    }
+	// Only an explicit choice (theme-change) is persisted; otherwise the page follows the system
+	function setTheme(newTheme, persist = false) {
+		if (newTheme !== "light" && newTheme !== "dark") {
+			return console.warn(
+				`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
+			);
+		}
 
-    const root = document.documentElement;
+		const root = document.documentElement;
 
-    // root already set to newTheme, exit early
-    if (newTheme === root.getAttribute("data-theme")) {
-      return;
-    }
+		// root already set to newTheme, exit early
+		if (newTheme === root.getAttribute("data-theme")) {
+			return;
+		}
 
-    root.setAttribute("data-theme", newTheme);
+		root.setAttribute("data-theme", newTheme);
 
-    // Browser chrome follows the page theme, not just the system preference
-    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-      meta.setAttribute("content", themeColors[newTheme]);
-    });
+		// Browser chrome follows the page theme, not just the system preference
+		document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+			meta.setAttribute("content", themeColors[newTheme]);
+		});
 
-    // Sync favicon with theme
-    const favicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]:not([media])');
-    if (favicon) {
-      favicon.setAttribute("href", newTheme === "dark" ? "/icons/icon-light.svg" : "/icons/icon-dark.svg");
-    }
+		// Sync favicon with theme
+		const favicon = document.querySelector('link[rel="icon"][type="image/svg+xml"]:not([media])');
+		if (favicon) {
+			favicon.setAttribute(
+				"href",
+				newTheme === "dark" ? "/icons/icon-light.svg" : "/icons/icon-dark.svg",
+			);
+		}
 
-    if (persist && typeof localStorage !== "undefined") {
-      localStorage.setItem("theme", newTheme);
-    }
-  }
+		if (persist && typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", newTheme);
+		}
+	}
 
-  // initial setup
-  setTheme(getUserPref());
+	// initial setup
+	setTheme(getUserPref());
 
-  // Apply theme to new document BEFORE swap to prevent flash
-  document.addEventListener("astro:before-swap", (e) => {
-    const theme = getUserPref();
-    e.newDocument.documentElement.setAttribute("data-theme", theme);
-  });
+	// Apply theme to new document BEFORE swap to prevent flash
+	document.addEventListener("astro:before-swap", (e) => {
+		const theme = getUserPref();
+		e.newDocument.documentElement.setAttribute("data-theme", theme);
+	});
 
-  // Restore theme after swap (for favicon sync and other side effects)
-  document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
+	// Restore theme after swap (for favicon sync and other side effects)
+	document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
 
-  // listen for theme-change custom event, fired in src/components/ThemeToggle.astro
-  document.addEventListener("theme-change", (e) => {
-    setTheme(e.detail.theme, true);
-  });
+	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
+	document.addEventListener("theme-change", (e) => {
+		setTheme(e.detail.theme, true);
+	});
 
-  // listen for prefers-color-scheme change.
-  // Follow system changes only when the visitor hasn't picked a theme
-  lightModePref.addEventListener("change", (e) => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) return;
-    setTheme(e.matches ? "light" : "dark");
-  });
+	// listen for prefers-color-scheme change.
+	// Follow system changes only when the visitor hasn't picked a theme
+	lightModePref.addEventListener("change", (e) => {
+		if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) return;
+		setTheme(e.matches ? "light" : "dark");
+	});
 </script>

@@ -211,136 +211,198 @@ const otherEducation: OtherEducation[] = [
 ---
 
 <BaseLayout meta={meta}>
-  <Schema type="breadcrumb" breadcrumbs={[
-    { name: "Home", url: "/" },
-    { name: "CV", url: "/cv/" }
-  ]} />
-  <article>
-    <header class="mb-16">
-      <h1 class="page-title">Kirill So</h1>
-      <p class="mt-2 text-text-secondary">Product Management, Growth, Entrepreneurship</p>
-      <p class="mt-4 max-w-2xl text-text-secondary leading-relaxed">
-        Product manager with 15 years of experience building and scaling B2C and B2B products across adtech, fintech, marketplaces, and ecommerce at startups and large organizations. Independently, I build my own products and explore AI with a bias toward learning by doing.
-      </p>
-      <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-text-tertiary" style="font-size: var(--text-micro);">
-        <span>Singapore, PR</span>
-        <span>/</span>
-        <a class="link-muted tap-target" href="https://www.kirillso.com">kirillso.com</a>
-        <span>/</span>
-        <a class="link-muted tap-target" href="https://www.linkedin.com/in/kirso" target="_blank" rel="noopener">LinkedIn</a>
-        <span>/</span>
-        <a class="link-muted tap-target" href="https://github.com/kirso" target="_blank" rel="noopener">GitHub</a>
-        <span>/</span>
-        <a class="link-muted tap-target" href="/resume.pdf" download="Kirill-So-CV.pdf">Download PDF</a>
-      </div>
-    </header>
+	<Schema
+		type="breadcrumb"
+		breadcrumbs={[
+			{ name: "Home", url: "/" },
+			{ name: "CV", url: "/cv/" },
+		]}
+	/>
+	<article>
+		<header class="mb-16">
+			<h1 class="page-title">Kirill So</h1>
+			<p class="mt-2 text-text-secondary">Product Management, Growth, Entrepreneurship</p>
+			<p class="mt-4 max-w-2xl text-text-secondary leading-relaxed">
+				Product manager with 15 years of experience building and scaling B2C and B2B products across
+				adtech, fintech, marketplaces, and ecommerce at startups and large organizations.
+				Independently, I build my own products and explore AI with a bias toward learning by doing.
+			</p>
+			<div
+				class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-text-tertiary"
+				style="font-size: var(--text-micro);"
+			>
+				<span>Singapore, PR</span>
+				<span>/</span>
+				<a class="link-muted tap-target" href="https://www.kirillso.com">
+					kirillso.com
+				</a>
+				<span>/</span>
+				<a
+					class="link-muted tap-target"
+					href="https://www.linkedin.com/in/kirso"
+					target="_blank"
+					rel="noopener"
+				>
+					LinkedIn
+				</a>
+				<span>/</span>
+				<a
+					class="link-muted tap-target"
+					href="https://github.com/kirso"
+					target="_blank"
+					rel="noopener"
+				>
+					GitHub
+				</a>
+				<span>/</span>
+				<a class="link-muted tap-target" href="/resume.pdf" download="Kirill-So-CV.pdf">
+					Download PDF
+				</a>
+			</div>
+		</header>
 
-    <!-- Experience -->
-    <section class="mb-16">
-      <div class="section-rule"><span>Experience</span></div>
-      <div class="space-y-8">
-        {experience.map((role) => (
-          <div>
-            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-              <div>
-                <h3 class="font-medium">{role.title}</h3>
-                <p class="text-text-secondary" style="font-size: var(--text-micro);">
-                  {role.companyUrl ? (
-                    <a class="link-muted" href={role.companyUrl} target="_blank" rel="noopener">{role.company}</a>
-                  ) : (
-                    role.company
-                  )}
-                  <span class="text-text-tertiary"> · {role.location}</span>
-                </p>
-              </div>
-              <span class="mono text-text-tertiary shrink-0" style="font-size: var(--text-micro);">{role.period}</span>
-            </div>
-            <ul class="chevron-list mt-2 text-text-secondary">
-              {role.highlights.map((h) => <li>{h}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
+		<!-- Experience -->
+		<section class="mb-16">
+			<div class="section-rule">
+				<span>Experience</span>
+			</div>
+			<div class="space-y-8">
+				{experience.map((role) => (
+					<div>
+						<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+							<div>
+								<h3 class="font-medium">{role.title}</h3>
+								<p class="text-text-secondary" style="font-size: var(--text-micro);">
+									{role.companyUrl ? (
+										<a class="link-muted" href={role.companyUrl} target="_blank" rel="noopener">
+											{role.company}
+										</a>
+									) : (
+										role.company
+									)}
+									<span class="text-text-tertiary"> · {role.location}</span>
+								</p>
+							</div>
+							<span class="mono text-text-tertiary shrink-0" style="font-size: var(--text-micro);">
+								{role.period}
+							</span>
+						</div>
+						<ul class="chevron-list mt-2 text-text-secondary">
+							{role.highlights.map((h) => (
+								<li>{h}</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+		</section>
 
-    <!-- Tech / Skills -->
-    <section class="mb-16">
-      <div class="section-rule"><span>Tech</span></div>
-      <div class="grid gap-6 sm:grid-cols-2">
-        {skills.map((group) => (
-          <div>
-            <p class="text-text-tertiary mb-2" style="font-size: var(--text-micro);">{group.label}</p>
-            <div class="flex flex-wrap gap-2">
-              {group.items.map((s) => <span class="tag">{s}</span>)}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+		<!-- Tech / Skills -->
+		<section class="mb-16">
+			<div class="section-rule">
+				<span>Tech</span>
+			</div>
+			<div class="grid gap-6 sm:grid-cols-2">
+				{skills.map((group) => (
+					<div>
+						<p class="text-text-tertiary mb-2" style="font-size: var(--text-micro);">
+							{group.label}
+						</p>
+						<div class="flex flex-wrap gap-2">
+							{group.items.map((s) => (
+								<span class="tag">{s}</span>
+							))}
+						</div>
+					</div>
+				))}
+			</div>
+		</section>
 
-    <!-- Projects -->
-    <section class="mb-16">
-      <div class="section-rule"><span>Projects</span></div>
-      <div class="divide-y divide-border border border-border">
-        {projects.map((p) => (
-          <div class="group flex items-center justify-between gap-4 p-4 transition-colors hover:bg-global-text hover:text-global-bg">
-            <div class="min-w-0">
-              {p.url ? (
-                <a class="font-medium link-muted" href={p.url} target="_blank" rel="noopener">{p.name}</a>
-              ) : (
-                <span class="font-medium">{p.name}</span>
-              )}
-              <p class="mt-0.5 text-text-secondary group-hover:text-global-bg/80" style="font-size: var(--text-micro);">{p.description}</p>
-            </div>
-            {p.tech && (
-              <div class="hidden shrink-0 flex-wrap justify-end gap-1.5 sm:flex">
-                {p.tech.split(", ").map((t) => (
-                  <span class="tag group-hover:border-global-bg/30 group-hover:text-global-bg/70" style="font-size: 0.75rem;">{t}</span>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-    </section>
+		<!-- Projects -->
+		<section class="mb-16">
+			<div class="section-rule">
+				<span>Projects</span>
+			</div>
+			<div class="divide-y divide-border border border-border">
+				{projects.map((p) => (
+					<div class="group flex items-center justify-between gap-4 p-4 transition-colors hover:bg-global-text hover:text-global-bg">
+						<div class="min-w-0">
+							{p.url ? (
+								<a class="font-medium link-muted" href={p.url} target="_blank" rel="noopener">
+									{p.name}
+								</a>
+							) : (
+								<span class="font-medium">{p.name}</span>
+							)}
+							<p
+								class="mt-0.5 text-text-secondary group-hover:text-global-bg/80"
+								style="font-size: var(--text-micro);"
+							>
+								{p.description}
+							</p>
+						</div>
+						{p.tech && (
+							<div class="hidden shrink-0 flex-wrap justify-end gap-1.5 sm:flex">
+								{p.tech.split(", ").map((t) => (
+									<span
+										class="tag group-hover:border-global-bg/30 group-hover:text-global-bg/70"
+										style="font-size: 0.75rem;"
+									>
+										{t}
+									</span>
+								))}
+							</div>
+						)}
+					</div>
+				))}
+			</div>
+		</section>
 
-    <!-- Education -->
-    <section class="mb-16">
-      <div class="section-rule"><span>Education</span></div>
-      <div class="space-y-4">
-        {education.map((edu) => (
-          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <div>
-              <h3 class="font-medium">{edu.degree}</h3>
-              <p class="text-text-secondary" style="font-size: var(--text-micro);">{edu.school}</p>
-            </div>
-            <span class="mono text-text-tertiary shrink-0" style="font-size: var(--text-micro);">{edu.period}</span>
-          </div>
-        ))}
-      </div>
+		<!-- Education -->
+		<section class="mb-16">
+			<div class="section-rule">
+				<span>Education</span>
+			</div>
+			<div class="space-y-4">
+				{education.map((edu) => (
+					<div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+						<div>
+							<h3 class="font-medium">{edu.degree}</h3>
+							<p class="text-text-secondary" style="font-size: var(--text-micro);">
+								{edu.school}
+							</p>
+						</div>
+						<span class="mono text-text-tertiary shrink-0" style="font-size: var(--text-micro);">
+							{edu.period}
+						</span>
+					</div>
+				))}
+			</div>
 
-      {/* Other education / courses */}
-      <div class="mt-8">
-        <p class="text-text-tertiary mb-3" style="font-size: var(--text-micro);">Courses & Programs</p>
-        <ul class="space-y-1">
-          {otherEducation.map((item) => (
-            <li class="post-row">
-              <span class="post-title" style="font-size: var(--text-micro);">{item.program}</span>
-              <span class="post-leader"></span>
-              <span class="post-date mono">{item.school}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+			{/* Other education / courses */}
+			<div class="mt-8">
+				<p class="text-text-tertiary mb-3" style="font-size: var(--text-micro);">
+					Courses & Programs
+				</p>
+				<ul class="space-y-1">
+					{otherEducation.map((item) => (
+						<li class="post-row">
+							<span class="post-title" style="font-size: var(--text-micro);">
+								{item.program}
+							</span>
+							<span class="post-leader"></span>
+							<span class="post-date mono">{item.school}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
 
-    <!-- Download -->
-    <nav class="mt-12">
-      <a
-        class="arrow-link"
-        href="/resume.pdf"
-        download="Kirill-So-CV.pdf"
-      >Download as PDF <span aria-hidden="true">→</span></a>
-    </nav>
-  </article>
+		<!-- Download -->
+		<nav class="mt-12">
+			<a class="arrow-link" href="/resume.pdf" download="Kirill-So-CV.pdf">
+				Download as PDF <span aria-hidden="true">→</span>
+			</a>
+		</nav>
+	</article>
 </BaseLayout>

@@ -14,36 +14,35 @@ const { Content } = await render(note);
 
 {/* Preview: the title link stretches over the card, so the whole card is clickable but the link's name is just the title */}
 {isPreview ? (
-  <article class="note-card group">
-    {/* pr-6 keeps the title and date clear of the № marker */}
-    <div class="flex items-baseline gap-2 mb-1 flex-wrap pr-6">
-      <Tag class="font-medium">
-        <a href={`/notes/${note.id}/`} class="after:absolute after:inset-0 after:z-10">
-          {note.data.title}
-        </a>
-      </Tag>
-      <span class="text-text-tertiary">·</span>
-      <FormattedDate
-        class="mono text-text-tertiary"
-        style="font-size: var(--text-micro);"
-        date={note.data.publishDate}
-      />
-    </div>
-    <div
-      class="prose prose-sm mt-2 max-w-none line-clamp-3 [&>p:last-of-type]:mb-0 [&>blockquote:first-child]:mt-0 text-text-secondary">
-      <Content />
-    </div>
-  </article>
+	<article class="note-card group">
+		{/* pr-6 keeps the title and date clear of the № marker */}
+		<div class="flex items-baseline gap-2 mb-1 flex-wrap pr-6">
+			<Tag class="font-medium">
+				<a href={`/notes/${note.id}/`} class="after:absolute after:inset-0 after:z-10">
+					{note.data.title}
+				</a>
+			</Tag>
+			<span class="text-text-tertiary">·</span>
+			<FormattedDate
+				class="mono text-text-tertiary"
+				style="font-size: var(--text-micro);"
+				date={note.data.publishDate}
+			/>
+		</div>
+		<div class="prose prose-sm mt-2 max-w-none line-clamp-3 [&>p:last-of-type]:mb-0 [&>blockquote:first-child]:mt-0 text-text-secondary">
+			<Content />
+		</div>
+	</article>
 ) : (
-  <article data-pagefind-body>
-    <Tag class="page-title mb-2">{note.data.title}</Tag>
-    <FormattedDate
-      class="mono text-text-tertiary"
-      style="font-size: var(--text-micro);"
-      date={note.data.publishDate}
-    />
-    <div class="prose prose-sm mt-6 max-w-none [&>p:last-of-type]:mb-0 [&>blockquote:first-child]:mt-0">
-      <Content />
-    </div>
-  </article>
+	<article data-pagefind-body>
+		<Tag class="page-title mb-2">{note.data.title}</Tag>
+		<FormattedDate
+			class="mono text-text-tertiary"
+			style="font-size: var(--text-micro);"
+			date={note.data.publishDate}
+		/>
+		<div class="prose prose-sm mt-6 max-w-none [&>p:last-of-type]:mb-0 [&>blockquote:first-child]:mt-0">
+			<Content />
+		</div>
+	</article>
 )}

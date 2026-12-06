@@ -68,15 +68,15 @@ bun run dev
 
 ## Commands
 
-| Command | What it does |
-| :--- | :--- |
-| `bun run dev` | Generates Worker types and starts the Astro dev server. |
-| `bun run check` | Checks Worker types, Astro types, and lint rules. |
-| `bun run format` | Runs Bun's formatter, which uses the installed Astro plugin for `.astro` files. |
-| `bun run format:check` | Reports formatting differences without writing files. |
-| `bun run lint` | Applies safe Biome lint and import fixes. |
-| `bun run build` | Builds to `dist/` and generates the Pagefind index. |
-| `bun run preview` | Serves the build locally in the Cloudflare runtime. |
+| Command                | What it does                                                                    |
+| :--------------------- | :------------------------------------------------------------------------------ |
+| `bun run dev`          | Generates Worker types and starts the Astro dev server.                         |
+| `bun run check`        | Checks Worker types, Astro types, and lint rules.                               |
+| `bun run format`       | Runs Bun's formatter, which uses the installed Astro plugin for `.astro` files. |
+| `bun run format:check` | Reports formatting differences without writing files.                           |
+| `bun run lint`         | Applies safe Biome lint and import fixes.                                       |
+| `bun run build`        | Builds to `dist/` and generates the Pagefind index.                             |
+| `bun run preview`      | Serves the build locally in the Cloudflare runtime.                             |
 
 Pass file paths to format only what you touched, for example `bun run format src/components/Search.astro`.
 

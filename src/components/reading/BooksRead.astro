@@ -37,10 +37,14 @@ try {
 ---
 
 <section class="mb-12">
-  <div class="section-rule"><span>Books Read</span></div>
-  {booksReadByYear.length > 0 ? (
-    <YearTabs years={booksReadByYear} client:load />
-  ) : (
-    <p class="text-text-tertiary" style="font-size: var(--text-micro);">Book list temporarily unavailable. Check back soon.</p>
-  )}
+	<div class="section-rule">
+		<span>Books Read</span>
+	</div>
+	{booksReadByYear.length > 0 ? (
+		<YearTabs years={booksReadByYear} client:load />
+	) : (
+		<p class="text-text-tertiary" style="font-size: var(--text-micro);">
+			Book list temporarily unavailable. Check back soon.
+		</p>
+	)}
 </section>

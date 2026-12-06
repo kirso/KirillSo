@@ -17,34 +17,41 @@ const meta = {
 ---
 
 <PageLayout meta={meta}>
-  <Schema type="breadcrumb" breadcrumbs={[
-    { name: "Home", url: "/" },
-    { name: "Notes", url: "/notes/" }
-  ]} />
-  <header class="mb-16">
-    <h1 class="page-title">Notes</h1>
-    <p class="mt-2 text-text-secondary">Short, unpolished fragments — unlike <a href="/posts/" class="link">posts</a>, these are raw and evolving. {totalNotes} collected so far.</p>
-  </header>
+	<Schema
+		type="breadcrumb"
+		breadcrumbs={[
+			{ name: "Home", url: "/" },
+			{ name: "Notes", url: "/notes/" },
+		]}
+	/>
+	<header class="mb-16">
+		<h1 class="page-title">Notes</h1>
+		<p class="mt-2 text-text-secondary">
+			Short, unpolished fragments — unlike{" "}
+			<a href="/posts/" class="link">
+				posts
+			</a>
+			, these are raw and evolving. {totalNotes} collected so far.
+		</p>
+	</header>
 
-  <section>
-    <div class="section-rule"><span>Recent thoughts</span></div>
-    <ul class="space-y-8">
-      {
-        sortedNotes.map((note) => (
-          <li>
-            <Note note={note} as="h2" isPreview />
-          </li>
-        ))
-      }
-    </ul>
-    {
-      sortedNotes.length >= MAX_NOTES_PER_PAGE && (
-        <nav class="mt-12">
-          <a class="arrow-link" href="/notes/page/2/">
-            More notes <span aria-hidden="true">→</span>
-          </a>
-        </nav>
-      )
-    }
-  </section>
+	<section>
+		<div class="section-rule">
+			<span>Recent thoughts</span>
+		</div>
+		<ul class="space-y-8">
+			{sortedNotes.map((note) => (
+				<li>
+					<Note note={note} as="h2" isPreview />
+				</li>
+			))}
+		</ul>
+		{sortedNotes.length >= MAX_NOTES_PER_PAGE && (
+			<nav class="mt-12">
+				<a class="arrow-link" href="/notes/page/2/">
+					More notes <span aria-hidden="true">→</span>
+				</a>
+			</nav>
+		)}
+	</section>
 </PageLayout>

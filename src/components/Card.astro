@@ -30,14 +30,28 @@ const isExternal = to?.startsWith("http") ?? false;
 					<span
 						class:list={[
 							"inline-block border px-1.5 py-0 group-hover:border-global-bg/40 group-hover:text-global-bg/80",
-							status === "active" ? "border-border text-text-tertiary" : "border-border-light text-text-tertiary"
+							status === "active"
+								? "border-border text-text-tertiary"
+								: "border-border-light text-text-tertiary",
 						]}
 						style="font-size: 0.75rem; letter-spacing: 0.05em;"
-					>{status === "active" ? "ACTIVE" : "ARCHIVED"}</span>
+					>
+						{status === "active" ? "ACTIVE" : "ARCHIVED"}
+					</span>
 				)}
 			</div>
-			<div class="mt-1 text-text-secondary group-hover:text-global-bg/80" style="font-size: var(--text-micro);">{description}</div>
+			<div
+				class="mt-1 text-text-secondary group-hover:text-global-bg/80"
+				style="font-size: var(--text-micro);"
+			>
+				{description}
+			</div>
 		</div>
-		<span class="text-text-tertiary transition-transform group-hover:translate-x-1 group-hover:text-global-bg" aria-hidden="true">→</span>
+		<span
+			class="text-text-tertiary transition-transform group-hover:translate-x-1 group-hover:text-global-bg"
+			aria-hidden="true"
+		>
+			→
+		</span>
 	</div>
 </a>
