@@ -21,8 +21,10 @@ const articleModified = updatedDate?.toISOString();
 const { headings, remarkPluginFrontmatter } = await render(post);
 const readingTime: string = remarkPluginFrontmatter.readingTime;
 
-// Counted by the reading-time Markdown plugin (src/plugins/satteri.ts)
-const wordCount: number = remarkPluginFrontmatter.words;
+// Counted by the reading-time Markdown plugin (src/plugins/satteri.ts). The estimate covers
+// entries rendered before the plugin counted words and still in the content cache.
+const wordCount: number =
+	remarkPluginFrontmatter.words ?? Math.round(Number.parseInt(readingTime, 10) * 200);
 
 // Use first tag as article section, fallback to "Blog"
 const articleSection = tags?.[0] || "Blog";
