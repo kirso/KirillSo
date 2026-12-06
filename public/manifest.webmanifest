@@ -1,23 +1,15 @@
 {
 	"name": "Kirill So",
-	"short_name": "KS",
-	"description": "Thoughts on work and life.",
+	"short_name": "Kirill So",
+	"description": "Kirill So — product manager, builder and occasional writer. Essays and notes on building products, growth, AI and learning, plus what I'm reading.",
+	"lang": "en-GB",
 	"start_url": "/",
 	"display": "standalone",
-	"background_color": "#f5f5f5",
-	"theme_color": "#f5f5f5",
+	"background_color": "#f2f2f2",
+	"theme_color": "#f2f2f2",
 	"icons": [
-		{
-			"src": "/icon.svg",
-			"sizes": "any",
-			"type": "image/svg+xml",
-			"purpose": "any"
-		},
-		{
-			"src": "/icons/icon-dark.svg",
-			"sizes": "any",
-			"type": "image/svg+xml",
-			"purpose": "any"
-		}
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+		{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
 	]
 }

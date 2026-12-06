@@ -26,19 +26,19 @@ const { page } = Astro.props;
 
 const meta = {
 	description: "Read my collection of notes",
-	title: "Notes",
+	title: `Notes: Page ${page.currentPage}`,
 };
 
 const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
-			text: "← Previous Page",
-			url: page.url.prev,
+			text: "Previous Page",
+			url: page.currentPage === 2 ? "/notes/" : page.url.prev,
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
-			text: "Next Page →",
+			text: "Next Page",
 			url: page.url.next,
 		},
 	}),

@@ -1,0 +1,18 @@
+# Cloudflare static asset headers: https://developers.cloudflare.com/workers/static-assets/headers/
+# Applies to prerendered pages and files; on-demand responses (/api/chat, server islands) set their own.
+# The adapter adds its immutable rule for /_astro/* on top of these.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Pagefind names these files after their content hash
+/pagefind/fragment/*
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/index/*
+  Cache-Control: public, max-age=31536000, immutable
+/pagefind/filter/*
+  Cache-Control: public, max-age=31536000, immutable

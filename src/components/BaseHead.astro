@@ -7,14 +7,26 @@ import "@/styles/global.css";
 
 type Props = SiteMeta;
 
-const { articleDate, articleSection, articleTags, description, noindex, ogImage, title } =
-	Astro.props;
+const {
+	articleDate,
+	articleModified,
+	articleSection,
+	articleTags,
+	description,
+	noindex,
+	ogImage,
+	title,
+} = Astro.props;
 
+const isHomepage = Astro.url.pathname === "/";
 const titleSeparator = "|";
-const siteTitle = `${title} ${titleSeparator} ${siteConfig.title}`;
+// The home page leads with the name and role rather than "Home | Kirill So"
+const siteTitle = isHomepage
+	? `${siteConfig.title}: ${siteConfig.authorJobTitle}`
+	: `${title} ${titleSeparator} ${siteConfig.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Use homepage OG image for root, otherwise use provided ogImage or fallback
-const defaultOgImage = Astro.url.pathname === "/" ? "/og-image/home.png" : "/social-card.png";
+const defaultOgImage = isHomepage ? "/og-image/home.png" : "/social-card.png";
 const socialImageURL = new URL(ogImage ? ogImage : defaultOgImage, Astro.url).href;
 ---
 
@@ -49,7 +61,7 @@ const socialImageURL = new URL(ogImage ? ogImage : defaultOgImage, Astro.url).hr
 	media="(prefers-color-scheme: dark)"
 />
 <link href="/icon.svg" rel="icon" type="image/svg+xml" />
-<link href="/icons/apple-touch-icon.svg" rel="apple-touch-icon" />
+<link href="/icons/apple-touch-icon.png" rel="apple-touch-icon" />
 <link href="/manifest.webmanifest" rel="manifest" />
 
 {/* Canonical URL */}
@@ -62,7 +74,7 @@ const socialImageURL = new URL(ogImage ? ogImage : defaultOgImage, Astro.url).hr
 
 {/* Open Graph / Facebook */}
 <meta content={articleDate ? "article" : "website"} property="og:type" />
-<meta content={title} property="og:title" />
+<meta content={isHomepage ? siteTitle : title} property="og:title" />
 <meta content={description} property="og:description" />
 {!noindex && <meta content={canonicalURL} property="og:url" />}
 <meta content={siteConfig.title} property="og:site_name" />
@@ -74,6 +86,7 @@ const socialImageURL = new URL(ogImage ? ogImage : defaultOgImage, Astro.url).hr
 	<>
 		<meta content={siteConfig.author} property="article:author" />
 		<meta content={articleDate} property="article:published_time" />
+		{articleModified && <meta content={articleModified} property="article:modified_time" />}
 		{articleSection && <meta content={articleSection} property="article:section" />}
 		{articleTags?.map((tag) => (
 			<meta content={tag} property="article:tag" />
@@ -84,7 +97,7 @@ const socialImageURL = new URL(ogImage ? ogImage : defaultOgImage, Astro.url).hr
 {/* Twitter */}
 <meta content="summary_large_image" property="twitter:card" />
 {!noindex && <meta content={canonicalURL} property="twitter:url" />}
-<meta content={title} property="twitter:title" />
+<meta content={isHomepage ? siteTitle : title} property="twitter:title" />
 <meta content={description} property="twitter:description" />
 <meta content={socialImageURL} property="twitter:image" />
 

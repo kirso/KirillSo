@@ -19,7 +19,8 @@
 		"lint": "biome check --write",
 		"format": "bun fmt",
 		"format:check": "bun fmt --check",
-		"generate:embeddings": "bun run scripts/generate-embeddings.ts"
+		"generate:embeddings": "bun run scripts/generate-embeddings.ts",
+		"generate:icons": "bun run scripts/generate-icons.ts"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^14.4.10",
@@ -34,8 +35,6 @@
 		"astro": "^7.4.14",
 		"astro-expressive-code": "^0.44.4",
 		"astro-icon": "^1.2.0",
-		"astro-robots-txt": "^1.0.0",
-		"astro-webmanifest": "^1.0.0",
 		"satori": "^0.62.0",
 		"sharp": "^0.35.6",
 		"svelte": "^5.60.2"
@@ -46,6 +45,7 @@
 		"@pagefind/default-ui": "^1.6.0",
 		"@resvg/resvg-js": "^2.6.2",
 		"@tailwindcss/typography": "^0.5.20",
+		"@types/bun": "^1.4.5",
 		"@types/hast": "^3.0.5",
 		"@types/mdast": "^4.0.4",
 		"dotenv": "^18.0.10",

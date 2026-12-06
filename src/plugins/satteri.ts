@@ -14,12 +14,16 @@ function mdastToString(node: any): string {
 	return Array.isArray(node.children) ? node.children.map(mdastToString).join("") : "";
 }
 
-/** remark-reading-time: `remarkPluginFrontmatter.readingTime` ("N min read"). */
+/** remark-reading-time: `remarkPluginFrontmatter.readingTime` ("N min read") and
+ *  `remarkPluginFrontmatter.words` (for the BlogPosting wordCount). */
 export const mdastReadingTime: MdastPluginDefinition = {
 	name: "mdast-reading-time",
 	after(root, ctx) {
 		const astro = ctx.data.astro as { frontmatter: Record<string, unknown> } | undefined;
-		if (astro) astro.frontmatter.readingTime = getReadingTime(mdastToString(root)).text;
+		if (!astro) return;
+		const stats = getReadingTime(mdastToString(root));
+		astro.frontmatter.readingTime = stats.text;
+		astro.frontmatter.words = stats.words;
 	},
 };
 

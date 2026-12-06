@@ -69,15 +69,16 @@ const personSchema = {
 	"@type": "Person",
 	"@id": `${siteUrl}/#person`,
 	name: siteConfig.author,
-	url: siteUrl,
+	url: `${siteUrl}/about/`,
 	image: `${siteUrl}${siteConfig.authorImage}`,
 	description:
 		"Product manager, builder & occasional writer. Exploring diverse disciplines and cultivating a beginner's mind.",
 	jobTitle: siteConfig.authorJobTitle,
 	sameAs: [
-		"https://twitter.com/kirso_",
+		"https://x.com/kirso_",
 		"https://github.com/kirso",
 		"https://www.linkedin.com/in/kirillso/",
+		"https://kirill.substack.com/",
 	],
 	knowsAbout: [
 		"Product Management",
@@ -89,19 +90,12 @@ const personSchema = {
 	],
 };
 
-// Organization Schema - Site Identity
-const organizationSchema = {
-	"@context": "https://schema.org",
-	"@type": "Organization",
-	"@id": `${siteUrl}/#organization`,
-	name: siteConfig.title,
-	url: siteUrl,
-	logo: `${siteUrl}/icon.svg`,
-	description: siteConfig.description,
-	founder: {
-		"@id": `${siteUrl}/#person`,
-	},
-	sameAs: ["https://twitter.com/kirso_", "https://github.com/kirso"],
+// Author and publisher: the same Person on every page, with the name and URL Google asks for
+const authorRef = {
+	"@type": "Person",
+	"@id": `${siteUrl}/#person`,
+	name: siteConfig.author,
+	url: `${siteUrl}/about/`,
 };
 
 // WebSite Schema - Site Structure
@@ -112,18 +106,9 @@ const websiteSchema = {
 	url: siteUrl,
 	name: siteConfig.title,
 	description: siteConfig.description,
-	publisher: {
-		"@id": `${siteUrl}/#organization`,
-	},
+	publisher: { "@id": `${siteUrl}/#person` },
 	inLanguage: siteConfig.lang,
-	potentialAction: {
-		"@type": "SearchAction",
-		target: {
-			"@type": "EntryPoint",
-			urlTemplate: `${siteUrl}/posts/?q={search_term_string}`,
-		},
-		"query-input": "required name=search_term_string",
-	},
+	// No SearchAction: search is a client-side dialog, so a ?q= URL has nothing to land on
 };
 
 // Article Schema - Blog Posts (enhanced with wordCount, articleSection)
@@ -134,18 +119,16 @@ const articleSchema = title
 			"@id": `${new URL(Astro.url.pathname, siteUrl).href}#article`,
 			headline: title,
 			description: description || siteConfig.description,
-			image: image || `${siteUrl}/og-image${Astro.url.pathname.replace(/\/$/, "")}.png`,
+			image: image
+				? new URL(image, siteUrl).href
+				: `${siteUrl}/og-image${Astro.url.pathname.replace(/\/$/, "")}.png`,
 			datePublished: publishDate?.toISOString(),
 			dateModified: (updatedDate || publishDate)?.toISOString(),
 			...(wordCount && { wordCount }),
 			...(articleSection && { articleSection }),
 			...(keywords?.length && { keywords: keywords.join(", ") }),
-			author: {
-				"@id": `${siteUrl}/#person`,
-			},
-			publisher: {
-				"@id": `${siteUrl}/#organization`,
-			},
+			author: authorRef,
+			publisher: authorRef,
 			mainEntityOfPage: {
 				"@type": "WebPage",
 				"@id": new URL(Astro.url.pathname, siteUrl).href,
@@ -176,8 +159,8 @@ const profilePageSchema = {
 	mainEntity: {
 		"@id": `${siteUrl}/#person`,
 	},
-	dateCreated: "2020-01-01T00:00:00Z",
-	dateModified: new Date().toISOString(),
+	// The last human edit to the profile, not the build time
+	dateModified: siteConfig.profileUpdated,
 };
 
 // FAQPage Schema - For Answer Engine Optimization
@@ -235,9 +218,7 @@ const howToSchema =
 					name: step.name,
 					text: step.text,
 				})),
-				author: {
-					"@id": `${siteUrl}/#person`,
-				},
+				author: authorRef,
 			}
 		: null;
 
@@ -245,7 +226,7 @@ const howToSchema =
 let schema: unknown;
 switch (type) {
 	case "website":
-		schema = [personSchema, organizationSchema, websiteSchema];
+		schema = [personSchema, websiteSchema];
 		break;
 	case "article":
 		schema = articleSchema ? [articleSchema, personSchema] : null;
