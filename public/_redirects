@@ -1,0 +1,6 @@
+# Cloudflare static asset redirects: https://developers.cloudflare.com/workers/static-assets/redirects/
+# The first page of each archive lives at its index; page 1 isn't generated.
+/posts/page/1 /posts/ 301
+/posts/page/1/ /posts/ 301
+/notes/page/1 /notes/ 301
+/notes/page/1/ /notes/ 301

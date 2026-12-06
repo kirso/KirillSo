@@ -65,7 +65,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 	)}
 
 	{/* Posts by year */}
-	<main>
+	<div>
 		{descYearKeys.map((yearKey) => (
 			<section class="mb-12" aria-labelledby={`year-${yearKey}`}>
 				<div class="section-rule" id={`year-${yearKey}`}>
@@ -110,5 +110,5 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 				</a>
 			</nav>
 		)}
-	</main>
+	</div>
 </PageLayout>

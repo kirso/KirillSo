@@ -16,13 +16,15 @@ interface Props {
 const { post } = Astro.props;
 const { ogImage, title, description, updatedDate, publishDate, tags } = post.data;
 const socialImage = ogImage ?? `/og-image/${post.id}.png`;
-const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
+const articleDate = publishDate.toISOString();
+const articleModified = updatedDate?.toISOString();
 const { headings, remarkPluginFrontmatter } = await render(post);
 const readingTime: string = remarkPluginFrontmatter.readingTime;
 
-// Extract word count from reading time (format: "X min read")
-const wordCount =
-	remarkPluginFrontmatter.words || Math.round(Number.parseInt(readingTime, 10) * 200);
+// Counted by the reading-time Markdown plugin (src/plugins/satteri.ts). The estimate covers
+// entries rendered before the plugin counted words and still in the content cache.
+const wordCount: number =
+	remarkPluginFrontmatter.words ?? Math.round(Number.parseInt(readingTime, 10) * 200);
 
 // Use first tag as article section, fallback to "Blog"
 const articleSection = tags?.[0] || "Blog";
@@ -38,6 +40,7 @@ const breadcrumbs = [
 <BaseLayout
 	meta={{
 		articleDate,
+		articleModified,
 		articleSection,
 		articleTags: tags,
 		description,

@@ -9,6 +9,8 @@ export interface SiteConfig {
 	description: string;
 	lang: string;
 	ogLocale: string;
+	/** ISO date of the last edit to the about page (ProfilePage dateModified) */
+	profileUpdated: string;
 	title: string;
 	url: string;
 }
@@ -20,7 +22,10 @@ export interface PaginationLink {
 }
 
 export interface SiteMeta {
+	/** ISO publish date; marks the page as an article */
 	articleDate?: string | undefined;
+	/** ISO date of the last substantive update */
+	articleModified?: string | undefined;
 	articleSection?: string | undefined;
 	articleTags?: string[] | undefined;
 	description?: string;

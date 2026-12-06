@@ -16,10 +16,13 @@ export const getStaticPaths = (async ({ paginate }) => {
 	const MAX_TAGS = 7;
 	const allPosts = await getAllPosts();
 	const uniqueTags = getUniqueTags(allPosts).slice(0, MAX_TAGS);
-	return paginate(sortPostsByPinnedAndDate(allPosts), {
+	const paginatedPaths = paginate(sortPostsByPinnedAndDate(allPosts), {
 		pageSize: MAX_POSTS_PER_PAGE,
 		props: { uniqueTags },
 	});
+
+	// /posts/ is the first page; public/_redirects sends /posts/page/1/ there with a real 301
+	return paginatedPaths.filter((path) => path.params.page !== "1");
 }) satisfies GetStaticPaths;
 
 interface Props {
@@ -29,26 +32,21 @@ interface Props {
 
 const { page, uniqueTags } = Astro.props;
 
-// Consider index as canonoical instead of page/1
-if (page.currentPage === 1) {
-	return Astro.redirect("/posts/", 301);
-}
-
 const meta = {
 	description: "Read my collection of posts and the things that interest me",
-	title: "Posts",
+	title: `Posts: Page ${page.currentPage}`,
 };
 
 const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
-			text: "← Previous Page",
-			url: page.url.prev,
+			text: "Previous Page",
+			url: page.currentPage === 2 ? "/posts/" : page.url.prev,
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
-			text: "Next Page →",
+			text: "Next Page",
 			url: page.url.next,
 		},
 	}),
@@ -65,7 +63,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 	</header>
 
 	<div class="grid gap-16 lg:grid-cols-[1fr_200px]">
-		<main>
+		<div>
 			{descYearKeys.map((yearKey) => (
 				<section class="mb-12" aria-labelledby={`year-${yearKey}`}>
 					<p class="section-label mb-6" id={`year-${yearKey}`}>
@@ -81,7 +79,7 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 				</section>
 			))}
 			<Pagination {...paginationProps} />
-		</main>
+		</div>
 
 		{!!uniqueTags.length && (
 			<aside class="lg:border-l lg:border-border lg:pl-8">

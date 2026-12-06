@@ -13,8 +13,11 @@ export const siteConfig: SiteConfig = {
 			year: "numeric",
 		},
 	},
-	// Used as the default description meta property and webmanifest description
-	description: "Kirill So — product manager, builder, and occasional writer.",
+	// Default meta description (the home page and any page without its own) and manifest description
+	description:
+		"Kirill So — product manager, builder and occasional writer. Essays and notes on building products, growth, AI and learning, plus what I'm reading.",
+	// ProfilePage dateModified on /about/: bump when the about page content changes
+	profileUpdated: "2026-10-18",
 	// HTML lang property, found in src/layouts/Base.astro L:18 & astro.config.ts L:48
 	lang: "en-GB",
 	// Meta property, found in src/components/BaseHead.astro L:42
