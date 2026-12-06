@@ -13,18 +13,15 @@ if (!webMentions.length) return;
 ---
 
 <section class="mt-12">
-  <p class="section-label mb-6">Webmentions</p>
-  <div class="space-y-10">
-    <Likes mentions={webMentions} />
-    <Comments mentions={webMentions} />
-  </div>
-  <p class="mt-8 text-text-secondary" style="font-size: var(--text-micro);">
-    Powered by{" "}
-    <a
-      class="link-muted"
-      href="https://webmention.io"
-      rel="noreferrer"
-      target="_blank">Webmention.io</a
-    >
-  </p>
+	<p class="section-label mb-6">Webmentions</p>
+	<div class="space-y-10">
+		<Likes mentions={webMentions} />
+		<Comments mentions={webMentions} />
+	</div>
+	<p class="mt-8 text-text-secondary" style="font-size: var(--text-micro);">
+		Powered by{" "}
+		<a class="link-muted" href="https://webmention.io" rel="noreferrer" target="_blank">
+			Webmention.io
+		</a>
+	</p>
 </section>

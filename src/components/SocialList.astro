@@ -29,19 +29,17 @@ const socialLinks: {
 ---
 
 <div class="flex flex-wrap items-center gap-x-4" style="font-size: var(--text-micro);">
-  {
-    socialLinks.map(({ friendlyName, isWebmention, link }, index) => (
-      <>
-        {index > 0 && <span class="text-text-tertiary">·</span>}
-        <a
-          class="link-muted"
-          href={link}
-          rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
-          target="_blank"
-        >
-          {friendlyName}
-        </a>
-      </>
-    ))
-  }
+	{socialLinks.map(({ friendlyName, isWebmention, link }, index) => (
+		<>
+			{index > 0 && <span class="text-text-tertiary">·</span>}
+			<a
+				class="link-muted"
+				href={link}
+				rel={`noreferrer ${isWebmention ? "me authn" : ""}`}
+				target="_blank"
+			>
+				{friendlyName}
+			</a>
+		</>
+	))}
 </div>

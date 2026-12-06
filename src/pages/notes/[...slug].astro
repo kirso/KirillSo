@@ -37,19 +37,27 @@ const breadcrumbs = [
 ---
 
 <PageLayout meta={meta}>
-  <Schema
-    type="article"
-    title={note.data.title}
-    description={meta.description}
-    publishDate={note.data.publishDate}
-  />
-  <Schema type="breadcrumb" breadcrumbs={breadcrumbs} />
-  <nav class="mb-6 flex items-center gap-2 text-text-tertiary" style="font-size: var(--text-micro);" aria-label="Breadcrumb">
-    <a href="/" class="link-nav">Home</a>
-    <span aria-hidden="true">/</span>
-    <a href="/notes/" class="link-nav">Notes</a>
-    <span aria-hidden="true">/</span>
-    <span class="truncate text-text-secondary">{note.data.title}</span>
-  </nav>
-  <Note as="h1" note={note} />
+	<Schema
+		type="article"
+		title={note.data.title}
+		description={meta.description}
+		publishDate={note.data.publishDate}
+	/>
+	<Schema type="breadcrumb" breadcrumbs={breadcrumbs} />
+	<nav
+		class="mb-6 flex items-center gap-2 text-text-tertiary"
+		style="font-size: var(--text-micro);"
+		aria-label="Breadcrumb"
+	>
+		<a href="/" class="link-nav">
+			Home
+		</a>
+		<span aria-hidden="true">/</span>
+		<a href="/notes/" class="link-nav">
+			Notes
+		</a>
+		<span aria-hidden="true">/</span>
+		<span class="truncate text-text-secondary">{note.data.title}</span>
+	</nav>
+	<Note as="h1" note={note} />
 </PageLayout>

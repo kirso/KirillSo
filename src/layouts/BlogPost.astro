@@ -36,94 +36,104 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  meta={{
-    articleDate,
-    articleSection,
-    articleTags: tags,
-    description,
-    ogImage: socialImage,
-    title,
-  }}>
-  <!-- Reading progress bar -->
-  <div
-    class="reading-progress"
-    id="reading-progress"
-    role="progressbar"
-    aria-label="Reading progress"
-    aria-valuenow="0"
-    aria-valuemin="0"
-    aria-valuemax="100"
-  ></div>
-  <Schema
-    type="article"
-    title={title}
-    description={description}
-    publishDate={publishDate}
-    updatedDate={updatedDate}
-    image={socialImage}
-    wordCount={wordCount}
-    articleSection={articleSection}
-    keywords={tags}
-  />
-  <Schema type="breadcrumb" breadcrumbs={breadcrumbs} />
-  <article class="grow break-words" data-pagefind-body>
-    <nav class="mb-6 flex items-center gap-2 text-text-tertiary" style="font-size: var(--text-micro);" aria-label="Breadcrumb">
-      <a href="/" class="link-nav">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/posts/" class="link-nav">Blog</a>
-      <span aria-hidden="true">/</span>
-      <span class="truncate text-text-secondary">{title}</span>
-    </nav>
-    <div id="blog-hero" class="mb-12">
-      <Masthead content={post} readingTime={readingTime} />
-    </div>
-    {!!headings.length && <TOC headings={headings} />}
-    <div class="prose max-w-none">
-      <slot />
-    </div>
-    <WebMentions />
-    <RelatedPosts currentPostId={post.id} currentTags={tags ?? []} />
-    <AuthorBio />
-  </article>
+	meta={{
+		articleDate,
+		articleSection,
+		articleTags: tags,
+		description,
+		ogImage: socialImage,
+		title,
+	}}
+>
+	<!-- Reading progress bar -->
+	<div
+		class="reading-progress"
+		id="reading-progress"
+		role="progressbar"
+		aria-label="Reading progress"
+		aria-valuenow="0"
+		aria-valuemin="0"
+		aria-valuemax="100"
+	></div>
+	<Schema
+		type="article"
+		title={title}
+		description={description}
+		publishDate={publishDate}
+		updatedDate={updatedDate}
+		image={socialImage}
+		wordCount={wordCount}
+		articleSection={articleSection}
+		keywords={tags}
+	/>
+	<Schema type="breadcrumb" breadcrumbs={breadcrumbs} />
+	<article class="grow break-words" data-pagefind-body>
+		<nav
+			class="mb-6 flex items-center gap-2 text-text-tertiary"
+			style="font-size: var(--text-micro);"
+			aria-label="Breadcrumb"
+		>
+			<a href="/" class="link-nav">
+				Home
+			</a>
+			<span aria-hidden="true">/</span>
+			<a href="/posts/" class="link-nav">
+				Blog
+			</a>
+			<span aria-hidden="true">/</span>
+			<span class="truncate text-text-secondary">{title}</span>
+		</nav>
+		<div id="blog-hero" class="mb-12">
+			<Masthead content={post} readingTime={readingTime} />
+		</div>
+		{!!headings.length && <TOC headings={headings} />}
+		<div class="prose max-w-none">
+			<slot />
+		</div>
+		<WebMentions />
+		<RelatedPosts currentPostId={post.id} currentTags={tags ?? []} />
+		<AuthorBio />
+	</article>
 
-  <!-- Back to top - minimal text button -->
-  <button
-    class="fixed end-1 bottom-5 z-90 translate-y-28 cursor-pointer p-3 text-text-secondary opacity-0 transition-[translate,opacity,color] duration-300 hover:text-global-text data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-5"
-    style="font-size: var(--text-micro);"
-    data-show="false"
-    id="to-top-btn">
-    <span>↑ Top</span>
-  </button>
+	<!-- Back to top - minimal text button -->
+	<button
+		class="fixed end-1 bottom-5 z-90 translate-y-28 cursor-pointer p-3 text-text-secondary opacity-0 transition-[translate,opacity,color] duration-300 hover:text-global-text data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:end-5"
+		style="font-size: var(--text-micro);"
+		data-show="false"
+		id="to-top-btn"
+	>
+		<span>↑ Top</span>
+	</button>
 </BaseLayout>
 
 <script>
-  const scrollBtn = document.getElementById("to-top-btn") as HTMLButtonElement;
-  const targetHeader = document.getElementById("blog-hero") as HTMLDivElement;
-  const progressBar = document.getElementById("reading-progress") as HTMLDivElement;
+	const scrollBtn = document.getElementById("to-top-btn") as HTMLButtonElement;
+	const targetHeader = document.getElementById("blog-hero") as HTMLDivElement;
+	const progressBar = document.getElementById("reading-progress") as HTMLDivElement;
 
-  function callback(entries: IntersectionObserverEntry[]) {
-    entries.forEach((entry) => {
-      scrollBtn.dataset.show = (!entry.isIntersecting).toString();
-    });
-  }
+	function callback(entries: IntersectionObserverEntry[]) {
+		entries.forEach((entry) => {
+			scrollBtn.dataset.show = (!entry.isIntersecting).toString();
+		});
+	}
 
-  scrollBtn.addEventListener("click", () => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.documentElement.scrollTo({ behavior: reduceMotion ? "auto" : "smooth", top: 0 });
-  });
+	scrollBtn.addEventListener("click", () => {
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		document.documentElement.scrollTo({ behavior: reduceMotion ? "auto" : "smooth", top: 0 });
+	});
 
-  const observer = new IntersectionObserver(callback);
-  observer.observe(targetHeader);
+	const observer = new IntersectionObserver(callback);
+	observer.observe(targetHeader);
 
-  // Reading progress bar
-  function updateProgress() {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? scrollTop / docHeight : 0;
-    progressBar.style.setProperty("--scroll-progress", progress.toString());
-    progressBar.setAttribute("aria-valuenow", Math.round(progress * 100).toString());
-  }
+	// Reading progress bar
+	function updateProgress() {
+		const scrollTop = window.scrollY;
+		const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+		const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+		progressBar.style.setProperty("--scroll-progress", progress.toString());
+		progressBar.setAttribute("aria-valuenow", Math.round(progress * 100).toString());
+	}
 
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  updateProgress();
+	window.addEventListener("scroll", updateProgress, { passive: true });
+	updateProgress();
 </script>

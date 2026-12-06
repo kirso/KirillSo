@@ -46,22 +46,20 @@ const paginationProps = {
 ---
 
 <PageLayout meta={meta}>
-  <header class="mb-12">
-    <h1 class="page-title">Notes</h1>
-    <p class="mt-2 text-text-secondary">Page {page.currentPage}</p>
-  </header>
+	<header class="mb-12">
+		<h1 class="page-title">Notes</h1>
+		<p class="mt-2 text-text-secondary">Page {page.currentPage}</p>
+	</header>
 
-  <section>
-    <p class="section-label mb-6">Recent thoughts</p>
-    <ul class="space-y-8">
-      {
-        page.data.map((note) => (
-          <li>
-            <Note note={note} as="h2" isPreview />
-          </li>
-        ))
-      }
-    </ul>
-    <Pagination {...paginationProps} />
-  </section>
+	<section>
+		<p class="section-label mb-6">Recent thoughts</p>
+		<ul class="space-y-8">
+			{page.data.map((note) => (
+				<li>
+					<Note note={note} as="h2" isPreview />
+				</li>
+			))}
+		</ul>
+		<Pagination {...paginationProps} />
+	</section>
 </PageLayout>

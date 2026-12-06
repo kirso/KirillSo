@@ -1,8 +1,17 @@
 *.min.js
-node_modules
-
-# cache-dirs
-**/.cache
-
+node_modules/
+dist/
+.astro/
+.wrangler/
+**/.cache/
 bun.lock
-dist
+
+# Generated data and types
+.data/
+src/data/embeddings/
+worker-configuration.d.ts
+
+# Authored content and local settings
+src/content/
+src/assets/cv/
+.claude/

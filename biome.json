@@ -17,11 +17,7 @@
 		]
 	},
 	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab",
-		"lineEnding": "lf",
-		"lineWidth": 100,
-		"expand": "auto"
+		"enabled": false
 	},
 	"vcs": {
 		"enabled": true,

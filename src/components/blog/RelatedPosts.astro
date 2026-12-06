@@ -35,29 +35,23 @@ scored.sort((a, b) => {
 const related: CollectionEntry<"post">[] = scored.slice(0, MAX_RELATED).map((s) => s.post);
 ---
 
-{
-	related.length > 0 && (
-		<nav class="not-prose mt-16" aria-label="Related posts">
-			<div class="section-rule">
-				<span>Related</span>
-			</div>
-			<ul class="space-y-1">
-				{related.map((p) => (
-					<li class="post-row">
-						<a
-							class="post-title link"
-							data-astro-prefetch
-							href={`/posts/${p.id}/`}
-						>
-							{p.data.title}
-						</a>
-						<span class="post-leader" />
-						<span class="post-date mono">
-							<FormattedDate date={p.data.publishDate} />
-						</span>
-					</li>
-				))}
-			</ul>
-		</nav>
-	)
-}
+{related.length > 0 && (
+	<nav class="not-prose mt-16" aria-label="Related posts">
+		<div class="section-rule">
+			<span>Related</span>
+		</div>
+		<ul class="space-y-1">
+			{related.map((p) => (
+				<li class="post-row">
+					<a class="post-title link" data-astro-prefetch href={`/posts/${p.id}/`}>
+						{p.data.title}
+					</a>
+					<span class="post-leader" />
+					<span class="post-date mono">
+						<FormattedDate date={p.data.publishDate} />
+					</span>
+				</li>
+			))}
+		</ul>
+	</nav>
+)}

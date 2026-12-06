@@ -19,33 +19,41 @@ const recentPosts = allPosts
 ---
 
 <PageLayout meta={meta}>
-  <article>
-    <h1 class="page-title mb-4">404</h1>
-    <p class="text-text-secondary mb-8">This page doesn't exist. Try searching or pick a recent post.</p>
-    <div class="mb-12 flex flex-wrap gap-4">
-      <a href="/" class="link">Return home</a>
-      <span class="text-text-tertiary">/</span>
-      <button
-        class="link cursor-pointer"
-        onclick="document.querySelector('button[data-open-modal]')?.click()"
-      >Search the site</button>
-    </div>
+	<article>
+		<h1 class="page-title mb-4">404</h1>
+		<p class="text-text-secondary mb-8">
+			This page doesn't exist. Try searching or pick a recent post.
+		</p>
+		<div class="mb-12 flex flex-wrap gap-4">
+			<a href="/" class="link">
+				Return home
+			</a>
+			<span class="text-text-tertiary">/</span>
+			<button
+				class="link cursor-pointer"
+				onclick="document.querySelector('button[data-open-modal]')?.click()"
+			>
+				Search the site
+			</button>
+		</div>
 
-    <section>
-      <div class="section-rule"><span>Recent posts</span></div>
-      <ul class="space-y-1">
-        {recentPosts.map((p) => (
-          <li class="post-row">
-            <a class="post-title link" data-astro-prefetch href={`/posts/${p.id}/`}>
-              {p.data.title}
-            </a>
-            <span class="post-leader"></span>
-            <span class="post-date mono">
-              <FormattedDate date={p.data.publishDate} />
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </article>
+		<section>
+			<div class="section-rule">
+				<span>Recent posts</span>
+			</div>
+			<ul class="space-y-1">
+				{recentPosts.map((p) => (
+					<li class="post-row">
+						<a class="post-title link" data-astro-prefetch href={`/posts/${p.id}/`}>
+							{p.data.title}
+						</a>
+						<span class="post-leader"></span>
+						<span class="post-date mono">
+							<FormattedDate date={p.data.publishDate} />
+						</span>
+					</li>
+				))}
+			</ul>
+		</section>
+	</article>
 </PageLayout>

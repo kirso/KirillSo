@@ -63,145 +63,151 @@ const projects: {
 ---
 
 <PageLayout meta={{ title: "Home" }}>
-  <!-- Hero with subtle dot-grid texture -->
-  <header class="dot-grid border-border-light mb-12 border p-6">
-    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-      <Image
-        src={headshot}
-        alt="Kirill So"
-        loading="eager"
-        width={112}
-        class="h-24 w-24 shrink-0 rounded-full object-cover grayscale"
-      />
-      <div class="text-text-secondary flex-1">
-        <p class="leading-relaxed">
-          Hi, I'm Kirill. Currently building Epigraf, a human-centric
-          product studio. Previously, I was a principal product manager at
-          Delivery Hero, where I drove millions in revenue.
-        </p>
-        <p class="mt-4 leading-relaxed">
-          I write about building things and life experiences. In my free time I
-          weightlift, play tennis, and travel with my <a
-            class="link font-medium"
-            href="https://sarahkhanamajid.com/"
-            target="_blank"
-            rel="noopener">wife</a
-          >.
-        </p>
-        <nav
-          class="mt-6 flex flex-wrap gap-x-4 gap-y-2"
-          style="font-size: var(--text-micro);"
-        >
-          <a
-            class="link tap-target"
-            href="https://twitter.com/kirso_"
-            target="_blank"
-            rel="noopener">Twitter</a
-          >
-          <span class="text-text-tertiary">/</span>
-          <a
-            class="link tap-target"
-            href="https://github.com/kirso"
-            target="_blank"
-            rel="me noopener">GitHub</a
-          >
-          <span class="text-text-tertiary">/</span>
-          <a
-            class="link tap-target"
-            href="https://www.linkedin.com/in/kirso"
-            target="_blank"
-            rel="noopener">LinkedIn</a
-          >
-          <span class="text-text-tertiary">/</span>
-          <a
-            class="link tap-target"
-            href="https://kirill.substack.com"
-            target="_blank"
-            rel="noopener">Newsletter</a
-          >
-          <span class="text-text-tertiary">/</span>
-          <a
-            class="link tap-target"
-            href="/cv/">CV</a
-          >
-        </nav>
-      </div>
-    </div>
-  </header>
+	<!-- Hero with subtle dot-grid texture -->
+	<header class="dot-grid border-border-light mb-12 border p-6">
+		<div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+			<Image
+				src={headshot}
+				alt="Kirill So"
+				loading="eager"
+				width={112}
+				class="h-24 w-24 shrink-0 rounded-full object-cover grayscale"
+			/>
+			<div class="text-text-secondary flex-1">
+				<p class="leading-relaxed">
+					Hi, I'm Kirill. Currently building Epigraf, a human-centric product studio. Previously, I
+					was a principal product manager at Delivery Hero, where I drove millions in revenue.
+				</p>
+				<p class="mt-4 leading-relaxed">
+					I write about building things and life experiences. In my free time I weightlift, play
+					tennis, and travel with my{" "}
+					<a
+						class="link font-medium"
+						href="https://sarahkhanamajid.com/"
+						target="_blank"
+						rel="noopener"
+					>
+						wife
+					</a>
+					.
+				</p>
+				<nav class="mt-6 flex flex-wrap gap-x-4 gap-y-2" style="font-size: var(--text-micro);">
+					<a
+						class="link tap-target"
+						href="https://twitter.com/kirso_"
+						target="_blank"
+						rel="noopener"
+					>
+						Twitter
+					</a>
+					<span class="text-text-tertiary">/</span>
+					<a
+						class="link tap-target"
+						href="https://github.com/kirso"
+						target="_blank"
+						rel="me noopener"
+					>
+						GitHub
+					</a>
+					<span class="text-text-tertiary">/</span>
+					<a
+						class="link tap-target"
+						href="https://www.linkedin.com/in/kirso"
+						target="_blank"
+						rel="noopener"
+					>
+						LinkedIn
+					</a>
+					<span class="text-text-tertiary">/</span>
+					<a
+						class="link tap-target"
+						href="https://kirill.substack.com"
+						target="_blank"
+						rel="noopener"
+					>
+						Newsletter
+					</a>
+					<span class="text-text-tertiary">/</span>
+					<a class="link tap-target" href="/cv/">
+						CV
+					</a>
+				</nav>
+			</div>
+		</div>
+	</header>
 
-  <!-- Posts -->
-  <section class="mb-16">
-    <div class="mb-6 flex items-center gap-4">
-      <div class="section-rule !mb-0 flex-1"><span>Posts</span></div>
-      <a class="arrow-link shrink-0" href="/posts/">
-        View all <span aria-hidden="true">→</span>
-      </a>
-    </div>
-    <ul class="space-y-1">
-      {
-        allPostsByDate.map((p) => (
-          <li class="post-row">
-            <a
-              class="post-title link"
-              data-astro-prefetch
-              href={`/posts/${p.id}/`}
-            >
-              {p.data.pinned && (
-                <span class="text-text-tertiary" title="Pinned">
-                  ↑{" "}
-                </span>
-              )}
-              {p.data.draft && (
-                <span class="text-amber-600 dark:text-amber-400" title="Draft">
-                  [draft]{" "}
-                </span>
-              )}
-              {p.data.title}
-            </a>
-            <span class="post-leader" />
-            <span class="post-date mono">
-              <FormattedDate date={p.data.publishDate} />
-              <span class="hidden sm:inline">
-                <span class="text-text-tertiary" aria-hidden="true">
-                  {" "}·{" "}
-                </span>
-                {readingTimes.get(p.id)}
-              </span>
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+	<!-- Posts -->
+	<section class="mb-16">
+		<div class="mb-6 flex items-center gap-4">
+			<div class="section-rule !mb-0 flex-1">
+				<span>Posts</span>
+			</div>
+			<a class="arrow-link shrink-0" href="/posts/">
+				View all <span aria-hidden="true">→</span>
+			</a>
+		</div>
+		<ul class="space-y-1">
+			{allPostsByDate.map((p) => (
+				<li class="post-row">
+					<a class="post-title link" data-astro-prefetch href={`/posts/${p.id}/`}>
+						{p.data.pinned && (
+							<span class="text-text-tertiary" title="Pinned">
+								↑{" "}
+							</span>
+						)}
+						{p.data.draft && (
+							<span class="text-amber-600 dark:text-amber-400" title="Draft">
+								[draft]{" "}
+							</span>
+						)}
+						{p.data.title}
+					</a>
+					<span class="post-leader" />
+					<span class="post-date mono">
+						<FormattedDate date={p.data.publishDate} />
+						<span class="hidden sm:inline">
+							<span class="text-text-tertiary" aria-hidden="true">
+								{" "}
+								·{" "}
+							</span>
+							{readingTimes.get(p.id)}
+						</span>
+					</span>
+				</li>
+			))}
+		</ul>
+	</section>
 
-  <!-- Notes -->
-  {
-    latestNotes.length > 0 && (
-      <section class="mb-16">
-        <div class="mb-6 flex items-center gap-4">
-          <div class="section-rule !mb-0 flex-1">
-            <span>Notes</span>
-          </div>
-          <a class="arrow-link shrink-0" href="/notes/">
-            View all <span aria-hidden="true">→</span>
-          </a>
-        </div>
-        <ul class="space-y-6">
-          {latestNotes.map((note) => (
-            <li>
-              <Note note={note} as="h3" isPreview />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+	<!-- Notes -->
+	{latestNotes.length > 0 && (
+		<section class="mb-16">
+			<div class="mb-6 flex items-center gap-4">
+				<div class="section-rule !mb-0 flex-1">
+					<span>Notes</span>
+				</div>
+				<a class="arrow-link shrink-0" href="/notes/">
+					View all <span aria-hidden="true">→</span>
+				</a>
+			</div>
+			<ul class="space-y-6">
+				{latestNotes.map((note) => (
+					<li>
+						<Note note={note} as="h3" isPreview />
+					</li>
+				))}
+			</ul>
+		</section>
+	)}
 
-  <!-- Projects -->
-  <section>
-    <div class="section-rule"><span>Projects</span></div>
-    <div class="divide-border border-border divide-y border">
-      {projects.map((project) => <Card {...project} />)}
-    </div>
-  </section>
+	<!-- Projects -->
+	<section>
+		<div class="section-rule">
+			<span>Projects</span>
+		</div>
+		<div class="divide-border border-border divide-y border">
+			{projects.map((project) => (
+				<Card {...project} />
+			))}
+		</div>
+	</section>
 </PageLayout>

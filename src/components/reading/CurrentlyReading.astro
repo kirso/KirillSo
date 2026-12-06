@@ -35,22 +35,32 @@ if (currentlyReading.length === 0) {
 ---
 
 <section class="mb-12">
-  <div class="section-rule"><span>Currently Reading</span></div>
-  <ul class="space-y-2">
-    {currentlyReading.map((book) => (
-      <li class="ruler-notch">
-        <div class="post-row">
-          {book.link ? (
-            <a class="post-title link" href={book.link} target="_blank" rel="noopener noreferrer" title={book.title}>
-              {cleanTitle(book.title)}
-            </a>
-          ) : (
-            <span class="post-title" title={book.title}>{cleanTitle(book.title)}</span>
-          )}
-          <span class="post-leader"></span>
-          <span class="post-date mono">{book.author}</span>
-        </div>
-      </li>
-    ))}
-  </ul>
+	<div class="section-rule">
+		<span>Currently Reading</span>
+	</div>
+	<ul class="space-y-2">
+		{currentlyReading.map((book) => (
+			<li class="ruler-notch">
+				<div class="post-row">
+					{book.link ? (
+						<a
+							class="post-title link"
+							href={book.link}
+							target="_blank"
+							rel="noopener noreferrer"
+							title={book.title}
+						>
+							{cleanTitle(book.title)}
+						</a>
+					) : (
+						<span class="post-title" title={book.title}>
+							{cleanTitle(book.title)}
+						</span>
+					)}
+					<span class="post-leader"></span>
+					<span class="post-date mono">{book.author}</span>
+				</div>
+			</li>
+		))}
+	</ul>
 </section>

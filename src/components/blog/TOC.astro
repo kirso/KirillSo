@@ -12,20 +12,25 @@ const toc = generateToc(headings);
 ---
 
 <details class="mb-8 border border-border p-4 sm:open" id="toc-details">
-  <summary class="cursor-pointer font-medium uppercase tracking-wider text-text-tertiary hover:text-global-text" style="font-size: var(--text-micro);">
-    Table of Contents
-  </summary>
-  <nav class="mt-4">
-    <ol class="space-y-2" style="font-size: var(--text-micro);">
-      {toc.map((heading) => <TOCHeading heading={heading} />)}
-    </ol>
-  </nav>
+	<summary
+		class="cursor-pointer font-medium uppercase tracking-wider text-text-tertiary hover:text-global-text"
+		style="font-size: var(--text-micro);"
+	>
+		Table of Contents
+	</summary>
+	<nav class="mt-4">
+		<ol class="space-y-2" style="font-size: var(--text-micro);">
+			{toc.map((heading) => (
+				<TOCHeading heading={heading} />
+			))}
+		</ol>
+	</nav>
 </details>
 
 <script>
-  // Open TOC by default on desktop (sm breakpoint = 640px)
-  const details = document.getElementById("toc-details") as HTMLDetailsElement;
-  if (details && window.matchMedia("(min-width: 640px)").matches) {
-    details.open = true;
-  }
+	// Open TOC by default on desktop (sm breakpoint = 640px)
+	const details = document.getElementById("toc-details") as HTMLDetailsElement;
+	if (details && window.matchMedia("(min-width: 640px)").matches) {
+		details.open = true;
+	}
 </script>

@@ -12,15 +12,23 @@ const { as: Tag = "div", post, withDesc = false } = Astro.props;
 ---
 
 <FormattedDate
-  class="min-w-[7.5rem] shrink-0 text-text-secondary"
-  style="font-size: var(--text-micro);"
-  date={post.data.publishDate}
+	class="min-w-[7.5rem] shrink-0 text-text-secondary"
+	style="font-size: var(--text-micro);"
+	date={post.data.publishDate}
 />
 <Tag>
-  {post.data.pinned && <span class="text-text-tertiary" title="Pinned">↑ </span>}
-  {post.data.draft && <span class="text-amber-600 dark:text-amber-400">[draft] </span>}
-  <a class="link" data-astro-prefetch href={`/posts/${post.id}/`}>
-    {post.data.title}
-  </a>
+	{post.data.pinned && (
+		<span class="text-text-tertiary" title="Pinned">
+			↑{" "}
+		</span>
+	)}
+	{post.data.draft && <span class="text-amber-600 dark:text-amber-400">[draft] </span>}
+	<a class="link" data-astro-prefetch href={`/posts/${post.id}/`}>
+		{post.data.title}
+	</a>
 </Tag>
-{withDesc && <q class="text-text-secondary line-clamp-3" style="font-size: var(--text-micro);">{post.data.description}</q>}
+{withDesc && (
+	<q class="text-text-secondary line-clamp-3" style="font-size: var(--text-micro);">
+		{post.data.description}
+	</q>
+)}

@@ -59,55 +59,48 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 ---
 
 <PageLayout meta={meta}>
-  <header class="mb-12">
-    <h1 class="page-title">Posts</h1>
-    <p class="mt-2 text-text-secondary">Page {page.currentPage}</p>
-  </header>
+	<header class="mb-12">
+		<h1 class="page-title">Posts</h1>
+		<p class="mt-2 text-text-secondary">Page {page.currentPage}</p>
+	</header>
 
-  <div class="grid gap-16 lg:grid-cols-[1fr_200px]">
-    <main>
-      {
-        descYearKeys.map((yearKey) => (
-          <section class="mb-12" aria-labelledby={`year-${yearKey}`}>
-            <p class="section-label mb-6" id={`year-${yearKey}`}>
-              {yearKey}
-            </p>
-            <ul class="space-y-3">
-              {groupedByYear[yearKey]?.map((p) => (
-                <li class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                  <PostPreview post={p} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      }
-      <Pagination {...paginationProps} />
-    </main>
+	<div class="grid gap-16 lg:grid-cols-[1fr_200px]">
+		<main>
+			{descYearKeys.map((yearKey) => (
+				<section class="mb-12" aria-labelledby={`year-${yearKey}`}>
+					<p class="section-label mb-6" id={`year-${yearKey}`}>
+						{yearKey}
+					</p>
+					<ul class="space-y-3">
+						{groupedByYear[yearKey]?.map((p) => (
+							<li class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+								<PostPreview post={p} />
+							</li>
+						))}
+					</ul>
+				</section>
+			))}
+			<Pagination {...paginationProps} />
+		</main>
 
-    {
-      !!uniqueTags.length && (
-        <aside class="lg:border-l lg:border-border lg:pl-8">
-          <p class="section-label mb-6">Topics</p>
-          <ul class="space-y-3">
-            {uniqueTags.map((tag) => (
-              <li>
-                <a
-                  class="link-muted tap-target"
-                  href={`/tags/${tag}/`}
-                >
-                  {tag}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div class="mt-6">
-            <a class="arrow-link" href="/tags/">
-              All tags <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </aside>
-      )
-    }
-  </div>
+		{!!uniqueTags.length && (
+			<aside class="lg:border-l lg:border-border lg:pl-8">
+				<p class="section-label mb-6">Topics</p>
+				<ul class="space-y-3">
+					{uniqueTags.map((tag) => (
+						<li>
+							<a class="link-muted tap-target" href={`/tags/${tag}/`}>
+								{tag}
+							</a>
+						</li>
+					))}
+				</ul>
+				<div class="mt-6">
+					<a class="arrow-link" href="/tags/">
+						All tags <span aria-hidden="true">→</span>
+					</a>
+				</div>
+			</aside>
+		)}
+	</div>
 </PageLayout>

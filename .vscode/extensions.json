@@ -1,4 +1,10 @@
 {
-  "recommendations": ["astro-build.astro-vscode", "unifiedjs.vscode-mdx"],
-  "unwantedRecommendations": []
+	"recommendations": [
+		"astro-build.astro-vscode",
+		"unifiedjs.vscode-mdx",
+		"esbenp.prettier-vscode",
+		"biomejs.biome",
+		"svelte.svelte-vscode"
+	],
+	"unwantedRecommendations": []
 }
