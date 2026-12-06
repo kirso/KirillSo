@@ -2,6 +2,9 @@
 	// Formatting matches `bun fmt`, which reads .prettierrc.json; Biome only lints
 	"editor.defaultFormatter": "esbenp.prettier-vscode",
 	"editor.formatOnSave": true,
+	// The Prettier extension only formats .astro files once registered for them
+	"prettier.documentSelectors": ["**/*.astro"],
+	"[astro]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
 	"editor.codeActionsOnSave": {
 		"source.organizeImports": "never",
 		"source.organizeImports.biome": "explicit",
