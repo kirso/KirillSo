@@ -29,7 +29,7 @@ This is a personal website and blog that uses [Cactus theme](https://github.com/
 
 ## Key Features
 
-- Astro v5 Fast 🚀
+- Astro 7 with the Cloudflare Workers adapter
 - Tailwind v4
 - Accessible, semantic HTML markup
 - Responsive & SEO-friendly
@@ -53,17 +53,12 @@ Check out the [Demo](https://astro-cactus.chriswilliams.dev/), hosted on Netlify
 
 ## Quick start
 
-[Create a new repo](https://github.com/chrismwilliams/astro-theme-cactus/generate) from this template.
+Use Bun 1.4.4 or later and the Node version in `.nvmrc`. Bun runs the project scripts. Astro uses Node to prerender pages and Cloudflare's `workerd` for on-demand routes.
 
 ```bash
-# npm 7+
-npm create astro@latest -- --template chrismwilliams/astro-theme-cactus
-
-# pnpm
-pnpm dlx create-astro --template chrismwilliams/astro-theme-cactus
+bun install --frozen-lockfile
+bun run dev
 ```
-
-[![Deploy with Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/chrismwilliams/astro-theme-cactus) [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fchrismwilliams%2Fastro-theme-cactus&project-name=astro-theme-cactus)
 
 ## Preview
 
@@ -73,16 +68,17 @@ pnpm dlx create-astro --template chrismwilliams/astro-theme-cactus
 
 ## Commands
 
-Replace pnpm with your choice of npm / yarn
+| Command | What it does |
+| :--- | :--- |
+| `bun run dev` | Generates Worker types and starts the Astro dev server. |
+| `bun run check` | Checks Worker types, Astro types, and lint rules. |
+| `bun run format` | Runs Bun's formatter, which uses the installed Astro plugin for `.astro` files. |
+| `bun run format:check` | Reports formatting differences without writing files. |
+| `bun run lint` | Applies safe Biome lint and import fixes. |
+| `bun run build` | Builds to `dist/` and generates the Pagefind index. |
+| `bun run preview` | Serves the build locally in the Cloudflare runtime. |
 
-| Command          | Action                                                         |
-| :--------------- | :------------------------------------------------------------- |
-| `pnpm install`   | Installs dependencies                                          |
-| `pnpm dev`       | Starts local dev server at `localhost:3000`                    |
-| `pnpm build`     | Build your production site to `./dist/`                        |
-| `pnpm postbuild` | Pagefind script to build the static search of your blog posts  |
-| `pnpm preview`   | Preview your build locally, before deploying                   |
-| `pnpm sync`      | Generate types based on your config in `src/content/config.ts` |
+Pass file paths to format only what you touched, for example `bun run format src/components/Search.astro`.
 
 ## Configure
 
@@ -143,7 +139,7 @@ Astro Cactus includes a helpful VSCode snippet which creates a frontmatter 'stub
 
 ## Pagefind search
 
-This integration brings a static search feature for searching blog posts and notes. In its current form, pagefind only works once the site has been built. This theme adds a postbuild script that should be run after Astro has built the site. You can preview locally by running both build && postbuild.
+Pagefind indexes published blog posts and notes. `bun run build` runs the indexing step automatically and writes the index to `dist/client/pagefind/`. Run `bun run preview` to try search locally.
 
 Search results only includes pages from posts and notes. If you would like to include other/all your pages, remove/re-locate the attribute `data-pagefind-body` to the article tag found in `src/layouts/BlogPost.astro` and `src/components/note/Note.astro`.
 

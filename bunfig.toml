@@ -1,0 +1,5 @@
+[install]
+# Supply-chain delay: only resolve package versions published at least 3 days ago.
+# For an urgent fix, list the package (or "name@x.y.z") in minimumReleaseAgeExcludes.
+minimumReleaseAge = 259200 # seconds
+minimumReleaseAgeExcludes = []

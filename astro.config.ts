@@ -141,6 +141,10 @@ export default defineConfig({
 	session: false,
 	// https://docs.astro.build/en/guides/prefetch/
 	prefetch: true,
+	experimental: {
+		// Frontmatter autocompletion and validation in the Astro VS Code extension
+		contentIntellisense: true,
+	},
 	vite: {
 		optimizeDeps: {
 			exclude: ["@resvg/resvg-js"],
